@@ -1,0 +1,19 @@
+name: Unpack site
+on:
+  push:
+    paths: ['site.tar.part-*']
+permissions:
+  contents: write
+jobs:
+  unpack:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          cat site.tar.part-* | tar xf -
+          git rm -q site.tar.part-*
+          git config user.name "Matthew Goldman"
+          git config user.email "Dr-Goldman@users.noreply.github.com"
+          git add -A
+          git commit -q -m "Add site"
+          git push
