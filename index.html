@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="Matthew Goldman">
+<title>Matthew Goldman, M.D.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=Raleway:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1c1e21;--muted:#565b62;--line:#e4e4e2;--bg:#fff;--accent:#3d6f96}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font:300 17px/1.7 Inter,system-ui,sans-serif}
+body.dark{--ink:#eceef0;--muted:#a9afb6;--line:#24272b;--bg:#08090a;--accent:#8fbbe0}
+a{color:inherit}
+img{display:block;max-width:100%}
+h1,h2,h3,.brand,nav{font-family:Raleway,system-ui,sans-serif}
+h2{font-weight:300;font-size:clamp(28px,4vw,42px);line-height:1.2;margin-bottom:18px}
+h3{font-weight:600;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:10px}
+header{text-align:center;padding:26px 16px 0}
+.brand{display:block;text-decoration:none;text-transform:uppercase;font-size:clamp(26px,5.4vw,52px);font-weight:400;letter-spacing:.06em}
+nav{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 34px;padding:14px 0 16px;font-size:13px;letter-spacing:.14em;text-transform:uppercase}
+nav a{text-decoration:none;padding:4px 0;border-bottom:1px solid transparent}
+nav a:hover,nav a[aria-current]{border-color:var(--accent);color:var(--accent)}
+.view{display:none}.view.on{display:block;animation:in .5s ease}
+@keyframes in{from{opacity:0}}
+.wrap{max-width:1120px;margin:0 auto;padding:56px 24px 80px}
+.narrow{max-width:760px}
+.muted{color:var(--muted)}
+.hero{background:#000;color:#fff;position:relative;height:min(78vh,720px);min-height:420px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.hero img{height:100%;width:100%;object-fit:contain}
+.hero p{position:absolute;left:0;right:0;bottom:26px;text-align:center;font-family:Raleway,sans-serif;letter-spacing:.2em;text-transform:uppercase;font-size:13px;padding:0 16px}
+.credit{font-size:11px;color:var(--muted);text-align:right;padding:6px 12px}
+.covers{display:grid;gap:28px;grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
+.cover{text-decoration:none;display:block}
+.cover figure{aspect-ratio:3/2;overflow:hidden;background:#111}
+.cover img{width:100%;height:100%;object-fit:cover;transition:transform .8s ease}
+.cover:hover img{transform:scale(1.05)}
+.cover span{display:block;margin-top:10px;font-family:Raleway,sans-serif}
+.cover .words{display:flex;align-items:center;justify-content:center;height:100%;padding:24px;color:#d9d9d6;font-family:Raleway,sans-serif;text-align:center}
+.project{display:grid;grid-template-columns:260px 1fr;gap:44px;align-items:start}
+.project aside{position:sticky;top:24px}
+.project aside h2{font-size:28px}
+.project aside p{font-size:15px;color:var(--muted);margin-bottom:14px}
+.mosaic{columns:3 220px;column-gap:14px}
+.mosaic button{display:block;width:100%;border:0;padding:0;margin-bottom:14px;background:none;cursor:zoom-in;break-inside:avoid}
+.mosaic button:first-child{column-span:all}
+.mosaic img{width:100%}
+.next{display:flex;justify-content:space-between;gap:16px;margin-top:48px;border-top:1px solid var(--line);padding-top:20px;font-size:14px}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center;margin-bottom:88px}
+.split img{width:100%;max-height:560px;object-fit:cover}
+.split.flip figure{order:2}
+.js .reveal{opacity:0;transform:translateY(28px);transition:opacity .9s ease,transform .9s ease}
+.js .reveal.seen{opacity:1;transform:none}
+.phero{position:relative;height:min(82vh,760px);min-height:440px;background:#000;overflow:hidden;color:#fff}
+.slides,.slides img{position:absolute;inset:0;width:100%;height:100%}
+.slides img{object-fit:cover;opacity:0;transition:opacity 1.6s ease,transform 9s ease;transform:scale(1.04)}
+.slides img.on{opacity:.82;transform:scale(1.12)}
+.phero:after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.72),rgba(0,0,0,0) 55%)}
+.phero-text{position:absolute;z-index:2;left:max(24px,6vw);bottom:12%;max-width:560px}
+.phero-text h1{font-weight:300;font-size:clamp(40px,7vw,84px);letter-spacing:.04em;line-height:1.05;text-transform:uppercase;margin-bottom:14px}
+.phero-text p{font-size:18px;color:#e6e6e3}
+.down{position:absolute;z-index:2;right:max(24px,6vw);bottom:10%;font-size:28px;text-decoration:none;color:#fff;opacity:.8}
+.chapter{display:grid;grid-template-columns:1.5fr 1fr;gap:56px;align-items:center;padding:72px 0;border-bottom:1px solid var(--line)}
+.chapter:nth-child(even){grid-template-columns:1fr 1.5fr}
+.chapter:nth-child(even) .shots{order:2}
+.chapter:last-child{border-bottom:0}
+.shots{display:grid;grid-template-columns:2fr 1fr;grid-template-rows:1fr 1fr;gap:10px;aspect-ratio:3/2}
+.shots a{overflow:hidden;background:#111;display:block}
+.shots a:first-child{grid-row:span 2}
+.shots img{width:100%;height:100%;object-fit:cover;transition:transform .8s ease}
+.shots a:hover img{transform:scale(1.05)}
+.chapter .num{font-family:Raleway,sans-serif;font-size:13px;letter-spacing:.2em;color:var(--accent);margin-bottom:10px}
+.chapter h2{font-size:clamp(30px,4vw,48px)}
+.chapter p{color:var(--muted);margin-bottom:22px;max-width:420px}
+.go{font-family:Raleway,sans-serif;font-size:13px;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;border-bottom:1px solid var(--accent);padding-bottom:3px}
+.chapter.quiet{display:block;text-align:center;padding:96px 0 40px}
+.chapter.quiet p{margin:0 auto 22px;max-width:560px;font-size:19px}
+.rows{border-top:1px solid var(--line);margin:36px 0 56px}
+.row{display:grid;grid-template-columns:200px 1fr;gap:24px;padding:22px 0;border-bottom:1px solid var(--line)}
+.row h3{margin:4px 0 0}
+.art{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));margin-top:36px}
+.slot{aspect-ratio:1;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:13px;letter-spacing:.14em;text-transform:uppercase}
+dialog{border:0;background:rgba(0,0,0,.96);width:100vw;height:100vh;max-width:100vw;max-height:100vh;color:#fff;overflow:hidden}
+dialog[open]{display:flex;align-items:center;justify-content:center}
+dialog img{max-width:92vw;max-height:88vh;object-fit:contain}
+dialog button{position:absolute;background:none;border:0;color:#fff;font-size:34px;cursor:pointer;padding:16px}
+#prev{left:4px;top:45%}#next{right:4px;top:45%}#close{right:6px;top:2px}
+footer{border-top:1px solid var(--line);text-align:center;font-size:13px;color:var(--muted);padding:24px}
+@media(max-width:760px){.chapter,.chapter:nth-child(even){grid-template-columns:1fr;gap:24px;padding:48px 0}.chapter:nth-child(even) .shots{order:0}.phero-text{bottom:14%}.project,.split,.row{grid-template-columns:1fr;gap:20px}.project aside{position:static}.split.flip figure{order:0}nav{gap:2px 18px;font-size:12px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.js .reveal{opacity:1;transform:none}}
+</style>
+<style id="story">
+.progress{position:fixed;top:0;left:0;height:3px;width:0;background:var(--accent);z-index:50;transition:width .1s linear}
+.story .split{margin-bottom:120px}
+.story .hero-intro{min-height:70vh}
+.lead{font-family:Raleway,sans-serif;font-size:clamp(22px,2.6vw,30px);line-height:1.35;font-weight:300;margin-bottom:18px}
+.num{font-family:Raleway,sans-serif;font-size:13px;letter-spacing:.2em;color:var(--accent);margin-bottom:8px}
+.bigquote{font-family:Raleway,sans-serif;font-weight:200;font-size:clamp(30px,5.4vw,68px);line-height:1.12;text-align:center;max-width:980px;margin:0 auto 140px;padding:40px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.bigquote .w{display:inline-block;opacity:0;transform:translateY(.5em);transition:opacity .7s ease,transform .7s ease}
+.bigquote.seen .w{opacity:1;transform:none}
+.js .slide-r,.js .slide-l{opacity:0;transition:opacity 1s ease,transform 1s cubic-bezier(.2,.7,.2,1)}
+.js .slide-r{transform:translateX(70px)}.js .slide-l{transform:translateX(-70px)}
+.js .slide-r.seen,.js .slide-l.seen{opacity:1;transform:none}
+.mask{overflow:hidden}
+.js .mask img{clip-path:inset(0 100% 0 0);transform:scale(1.15);transition:clip-path 1.2s cubic-bezier(.2,.7,.2,1),transform 1.6s ease}
+.js .mask.from-r img{clip-path:inset(0 0 0 100%)}
+.js .mask.seen img,.js .hero-intro .mask img{clip-path:inset(0);transform:none}
+.aiband,.nowband{background:#0b0d10;color:#eceef0;margin:0 calc(50% - 50vw) 120px;padding:96px max(24px,10vw);position:relative;overflow:hidden}
+.aiband h3,.nowband h3,.aiband .num,.nowband .num{color:#8fbbe0}
+.aiband p,.nowband p{color:#c8ccd1;max-width:760px;margin-bottom:18px}
+.aiband .big,.nowband .big,.closing .big{font-family:Raleway,sans-serif;font-weight:200;font-size:clamp(24px,3.4vw,42px);line-height:1.2;color:inherit}
+.aiband .big,.nowband .big{color:#fff}
+.aiband:before{content:"";position:absolute;right:-10%;top:-30%;width:60vw;height:60vw;background:radial-gradient(circle,rgba(143,187,224,.18),transparent 62%);animation:drift 14s ease-in-out infinite alternate;pointer-events:none}
+@keyframes drift{to{transform:translate(-8%,10%)}}
+.aiband .go,.nowband .go{border-color:#8fbbe0;color:#fff}
+.pubs{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px;margin:28px 0 30px}
+.pub{display:block;border:1px solid #2a2f35;border-radius:6px;padding:16px 18px;text-decoration:none;color:#fff;transition:transform .3s,border-color .3s,background .3s}
+.pub:hover{transform:translateY(-4px);border-color:#8fbbe0;background:#11151a}
+.pub small{display:block;color:#8fbbe0;letter-spacing:.12em;text-transform:uppercase;font-size:11px;margin-bottom:6px}
+.artstrip{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.artstrip img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:4px;transition:transform .5s}
+.artstrip img:nth-child(1){grid-row:span 2;height:100%;aspect-ratio:auto}
+.artstrip img:hover{transform:scale(1.04) rotate(-.6deg)}
+.closing{text-align:center;max-width:720px;margin:0 auto 40px;padding-bottom:40px}
+.closing p{margin:0 auto 18px}
+@media(max-width:760px){.story .split{margin-bottom:72px}.aiband,.nowband{padding:64px 24px;margin-bottom:72px}.bigquote{margin-bottom:80px}.js .slide-r{transform:translateY(30px)}.js .slide-l{transform:translateY(30px)}}
+@media(prefers-reduced-motion:reduce){.js .slide-r,.js .slide-l,.js .mask img,.bigquote .w{opacity:1;transform:none;clip-path:none}.aiband:before{animation:none}}
+</style>
+<style id="artcss">
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:28px 0 8px}
+.filters button{background:none;border:1px solid var(--line);color:var(--muted);padding:6px 14px;border-radius:20px;font:inherit;font-size:13px;cursor:pointer;transition:.25s}
+.filters button:hover,.filters button.on{border-color:var(--accent);color:var(--accent)}
+.artgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:34px 22px;margin-top:30px}
+.acard{display:block;text-decoration:none;color:inherit}
+.acard img{width:100%;height:auto;aspect-ratio:4/5;display:block;background:#161a1e;transition:transform .6s cubic-bezier(.2,.7,.2,1),box-shadow .6s}
+.acard figure{overflow:hidden}
+.acard:hover img{transform:scale(1.035)}
+.acard h4{font-family:Raleway,sans-serif;font-weight:400;font-size:18px;margin:12px 0 2px}
+.acard p{font-size:13px;color:var(--muted);line-height:1.4}
+.pc{max-width:880px}
+.back{font-size:13px;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;color:var(--muted)}
+.pc h2{font-family:Raleway,sans-serif;font-weight:300;font-size:clamp(32px,5vw,56px);margin:18px 0 20px}
+.pc .hero{width:100%;max-width:640px;height:auto;aspect-ratio:4/5;display:block;margin:0 auto 10px}
+.pc .cap{text-align:center;font-size:12px;color:var(--muted);margin-bottom:44px}
+.pc h3{margin-top:44px}
+.pc p,.pc li{max-width:68ch}.pc ul{margin:0 0 16px 20px}
+.study{border-left:2px solid var(--accent);padding:4px 0 4px 18px}
+.study b{display:block;font-weight:400;font-size:19px;line-height:1.4;margin-bottom:6px}
+.study .btn{display:inline-block;margin:12px 16px 0 0;border:1px solid var(--accent);padding:8px 18px;text-decoration:none;font-size:13px;letter-spacing:.1em;text-transform:uppercase}
+.study .btn:hover{background:var(--accent);color:#08090a}
+.car{position:relative;background:#E8ECEF;margin-top:12px}
+.car img{display:block;width:100%;height:auto;max-height:78vh;object-fit:contain;cursor:zoom-in;margin:0 auto}
+.car button{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;border:0;background:rgba(22,27,33,.82);color:#fff;font-size:20px;cursor:pointer}
+.car .l{left:10px}.car .r{right:10px}
+.car .n{position:absolute;bottom:10px;right:12px;background:rgba(22,27,33,.82);color:#fff;font-size:12px;padding:3px 10px;border-radius:12px}
+.ccred{font-size:13px;color:var(--muted);margin-top:10px;min-height:20px}
+.ccred a{color:var(--accent)}
+.pc .pn{display:flex;justify-content:space-between;gap:16px;margin-top:64px;border-top:1px solid var(--line);padding-top:20px;font-size:14px}
+.rs-top{padding-top:70px}
+.rs-top h2{font-family:Raleway,sans-serif;font-weight:300;font-size:clamp(26px,3.4vw,40px);line-height:1.2;margin-bottom:36px}
+.rs-top{text-align:center}.rs-int p{margin-left:auto;margin-right:auto}
+.rs-ints{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:56px 32px;padding:20px 0 50px}
+.rs-ico{width:76px;height:76px;margin:0 auto 18px;color:var(--accent);transition:transform .5s}.rs-ico svg{width:100%;height:100%;display:block}
+.rs-int{padding:10px 8px}.rs-int:hover .rs-ico{transform:translateY(-4px)}
+.rs-int h4{font-family:Raleway,sans-serif;font-weight:400;font-size:19px;line-height:1.3;margin-bottom:6px}
+.rs-int p{color:var(--muted);font-size:15px;margin:0}
+.rs-int a{display:inline-block;margin-top:8px;font-size:13px;color:var(--accent)}
+.rs-aff{padding-top:70px;padding-bottom:30px}
+.rs-affrow{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:34px 60px;margin-top:18px}
+.rs-affrow h4{font-family:Raleway,sans-serif;font-weight:400;font-size:20px;line-height:1.3;margin-bottom:10px}
+.rs-affrow p{color:var(--muted);max-width:52ch}
+.figcap{margin-top:10px;font-size:13px;color:var(--muted);line-height:1.5}
+.exh{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(12px,2.4vw,30px);margin:18px 0 30px}
+.exh img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:center top;display:block;background:#161a1e}
+.exh figcaption{margin-top:10px;font-size:13px;line-height:1.5;color:var(--muted)}
+.exh figure:nth-child(2){transition-delay:.12s}.exh figure:nth-child(3){transition-delay:.24s}
+#art .sec{margin-top:88px}
+@media(max-width:640px){.exh{grid-template-columns:1fr 1fr}.exh figure:first-child{grid-column:span 2}}
+#about .chap p:not(.lead),#about .hero-intro p:not(.lead):not(.kick),#about .aiband p:not(.big){font-size:17px;line-height:1.8;margin-bottom:20px;max-width:46ch}
+#about .aiband p:not(.big){max-width:62ch}#about .aiband .big{margin-bottom:30px}
+#about .chap .lead,#about .hero-intro .lead{margin-bottom:26px}
+#about .chap h3{margin-bottom:20px}
+#about .figcap{font-size:13px;line-height:1.5;max-width:none}
+.orrow{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:0 0 110px}
+.orrow a{display:block;overflow:hidden;background:#111}.orrow img{width:100%;aspect-ratio:3/2;object-fit:cover;display:block;transition:transform .8s}.orrow a:hover img{transform:scale(1.04)}
+@media(max-width:700px){.orrow{grid-template-columns:1fr}}
+</style><style id="galcss">
+.sec{margin-top:56px;font-size:15px}
+.gal{columns:4 200px;column-gap:10px;margin-top:18px}
+.gal button{display:block;width:100%;margin:0 0 10px;padding:0;border:0;background:#161a1e;cursor:zoom-in;break-inside:avoid;overflow:hidden}
+.gal img{width:100%;height:auto;display:block;transition:transform .5s,opacity .5s}
+.gal button:hover img{transform:scale(1.04)}
+.gal button{position:relative;opacity:0;transform:translateY(34px) scale(.94);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}
+.gal button.pop{opacity:1;transform:none}
+.gal button span{position:absolute;left:0;right:0;bottom:0;padding:34px 14px 12px;text-align:left;color:#fff;font-family:Raleway,sans-serif;font-size:14px;letter-spacing:.04em;background:linear-gradient(to top,rgba(0,0,0,.85),transparent);opacity:0;transform:translateY(10px);transition:opacity .35s,transform .35s}
+.gal button:hover span,.gal button:focus-visible span{opacity:1;transform:none}
+.gal button.pop:hover{transform:translateY(-6px);z-index:2;box-shadow:0 22px 44px -18px #000}
+#cap{position:absolute;left:0;right:0;bottom:18px;text-align:center;color:#fff;font-family:Raleway,sans-serif;font-size:15px;letter-spacing:.08em;pointer-events:none;text-shadow:0 1px 8px #000}
+@media(hover:none){.gal button span{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.gal button{opacity:1;transform:none;transition:none}}
+.gal button span b{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;font-weight:400;line-height:1.35}
+.gal button span i{display:block;margin-top:5px;font-style:normal;font-size:11px;letter-spacing:.14em;text-transform:uppercase;opacity:.7}
+dialog.rich[open]{gap:44px;padding:0 72px}
+dialog.rich img{max-width:min(56vw,86vh);max-height:86vh}
+#info{width:340px;flex:none;max-height:82vh;overflow:auto;text-align:left}
+#info .d{margin:0 0 12px;font-family:Raleway,sans-serif;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#9db4c8}
+#info h4{margin:0 0 16px;font-family:Raleway,sans-serif;font-weight:300;font-size:25px;line-height:1.28;color:#fff}
+#info .x{margin:0 0 20px;font-size:15px;line-height:1.7;color:#c9cfd5;white-space:pre-line}
+#info a{font-family:Raleway,sans-serif;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#fff;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.45);padding-bottom:3px}
+#info a:hover{border-color:#fff}
+@media(max-width:860px){dialog.rich[open]{flex-direction:column;justify-content:flex-start;gap:18px;padding:58px 20px 24px;overflow:auto}dialog.rich img{max-width:100%;max-height:50vh;flex:none}#info{width:100%;max-height:none;overflow:visible}dialog.rich #prev,dialog.rich #next{top:26%}}
+.more{background:none;border:1px solid var(--line);color:var(--ink);padding:10px 26px;font:inherit;font-size:13px;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;margin:24px 0 40px}
+.more:hover{border-color:var(--accent);color:var(--accent)}
+</style><style id="homecss">
+.hm{padding-top:72px}
+.hm .intro{max-width:820px;margin:0 auto 96px;text-align:center}
+.kick{font-family:Raleway,sans-serif;letter-spacing:.2em;text-transform:uppercase;font-size:13px;color:var(--accent);margin-bottom:18px}
+.hm .big,.cta .big{font-family:Raleway,sans-serif;font-weight:200;font-size:clamp(28px,4.4vw,52px);line-height:1.15;margin-bottom:28px}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:110px}
+.tile{position:relative;display:block;overflow:hidden;aspect-ratio:4/3;background:#0b0d10;color:#fff;text-decoration:none}
+.tile img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.7,.2,1),filter .6s;filter:brightness(.7)}
+.tile:hover img{transform:scale(1.07);filter:brightness(.9)}
+.tile div{position:absolute;left:0;right:0;bottom:0;padding:28px;background:linear-gradient(to top,rgba(0,0,0,.78),transparent)}
+.tile h3{color:#fff;font-size:15px;margin-bottom:6px}
+.tile p{font-size:15px;color:#e3e5e8;max-width:340px;transform:translateY(8px);opacity:.0;transition:.5s}
+.tile:hover p,.tile:focus p{transform:none;opacity:1}
+.latest{margin-bottom:110px}
+.lhead{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin-bottom:18px}
+.lrow{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:18px}
+.lrow a{text-decoration:none;color:inherit}
+.lrow img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block;transition:transform .6s}
+.lrow figure{overflow:hidden}.lrow a:hover img{transform:scale(1.04)}
+.lrow p{font-size:14px;margin-top:8px}
+.cta{text-align:center;padding:60px 0 90px;border-top:1px solid var(--line)}
+.cta .go{margin:0 14px}
+@media(max-width:760px){.tiles{grid-template-columns:1fr}.tile p{opacity:1;transform:none}.hm{padding-top:44px}}
+.tl{margin:40px 0 110px}
+.tl h3{margin-bottom:6px}
+.tl3{margin:40px 0 110px}
+.tl3-row{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(14px,3vw,40px);margin-top:18px;position:relative}
+.tl3 figure{position:relative}
+.tl3 figure:not(:last-child):after{content:"→";position:absolute;right:calc(clamp(14px,3vw,40px)/-2);top:38%;transform:translateX(50%);font-size:22px;color:var(--accent)}
+.tl3 img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block;background:#161a1e}
+.tl3 figcaption{margin-top:12px;font-size:15px;color:var(--muted)}
+.tl3 figcaption b{display:block;font-family:Raleway,sans-serif;font-weight:400;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:4px}
+@media(max-width:640px){.tl3-row{grid-template-columns:1fr}.tl3 figure:not(:last-child):after{display:none}}
+.tl .row{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:18px 0 26px;margin-top:8px}
+.tl figure{flex:0 0 min(300px,72vw);scroll-snap-align:start}
+.tl img{width:100%;aspect-ratio:1;object-fit:cover;display:block;background:#161a1e}
+.tl figcaption{font-family:Raleway,sans-serif;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-top:10px}
+.tl .modern img{outline:2px solid var(--accent);outline-offset:-2px}
+.publ{list-style:none;padding:0}
+.publ li{padding:14px 0;border-bottom:1px solid var(--line);font-size:15px}
+.publ b{font-weight:400;display:block;font-size:16px}
+.publ small{color:var(--muted)}
+.publ a{color:var(--accent)}
+</style><style>#about{overflow-x:clip}</style><style id="rscss">
+#research{overflow-x:clip}
+.rs-bar{position:fixed;top:0;left:0;height:2px;width:0;background:var(--accent);z-index:60}
+.rs-in{opacity:0;transform:translateY(28px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
+.rs-in.on{opacity:1;transform:none}
+.rs-hero{min-height:72vh;display:flex;flex-direction:column;justify-content:center;padding:90px max(24px,8vw);background:radial-gradient(ellipse at 80% 20%,#16324a 0,#08090a 60%);color:#fff}
+.rs-hero .kick{color:#8fbbe0}
+.rs-hero h2{font-family:Raleway,sans-serif;font-weight:200;font-size:clamp(34px,6vw,76px);line-height:1.06;max-width:20ch;color:#fff;margin-bottom:26px}
+.rs-sub{max-width:520px;color:#c9d2da}
+.rs-pin{display:grid;grid-template-columns:minmax(220px,34%) 1fr;gap:6vw;padding:0 max(24px,8vw);align-items:start}
+.rs-stick{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;justify-content:center}
+.rs-count{font-family:Raleway,sans-serif;font-weight:200;font-size:clamp(80px,13vw,190px);line-height:1;color:var(--ink)}
+.rs-count span{display:inline-block;transition:transform .5s cubic-bezier(.2,.7,.2,1),opacity .5s}
+.rs-count span.flip{transform:translateY(-18px);opacity:0}
+.rs-count i{font-style:normal;font-size:18px;color:var(--muted);margin-left:10px;letter-spacing:.1em}
+.rs-dots{display:flex;gap:8px;margin-top:26px}
+.rs-dots b{width:26px;height:2px;background:var(--line);transition:background .4s,width .4s}
+.rs-dots b.on{background:var(--accent);width:52px}
+.rs-step{min-height:78vh;display:flex;flex-direction:column;justify-content:center;opacity:.16;transform:translateX(40px);transition:opacity .7s,transform .7s cubic-bezier(.2,.7,.2,1)}
+.rs-step.on{opacity:1;transform:none}
+.rs-step h4{font-family:Raleway,sans-serif;font-weight:300;font-size:clamp(30px,4.6vw,60px);line-height:1.08;margin-bottom:18px}
+.rs-step p{max-width:520px;color:var(--muted)}
+.rs-step a{color:var(--accent)}
+.rs-labs{background:#0b0d10;color:#eceef0;padding:120px max(24px,8vw)}
+.rs-labs .kick{color:#8fbbe0;margin-bottom:40px}
+.rs-lab{display:grid;grid-template-columns:120px 1fr;gap:32px;padding:44px 0;border-top:1px solid #24272b}
+.rs-labno{font-family:Raleway,sans-serif;font-weight:200;font-size:64px;line-height:1;color:#8fbbe0}
+.rs-lab h4{font-family:Raleway,sans-serif;font-weight:300;font-size:clamp(24px,3vw,38px);margin-bottom:14px;color:#fff}
+.rs-lab p{max-width:680px;margin-bottom:14px;color:#c9d2da}
+.rs-lab .rs-note{font-size:15px;color:#98a2ab}
+.rs-lab .go{color:#fff;border-color:#8fbbe0;margin-right:22px}
+.rs-proj{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;margin:6px 0 26px}
+.rs-proj a{display:block;padding:18px;border:1px solid #24272b;color:#eceef0;text-decoration:none;font-size:15px;line-height:1.4;transition:border-color .35s,transform .35s,background .35s}
+.rs-proj a:hover{border-color:#8fbbe0;background:#11161b;transform:translateY(-4px)}
+.rs-cur{padding:40px max(24px,8vw) 120px}
+.rs-cur h2{font-family:Raleway,sans-serif;font-weight:200;font-size:clamp(28px,4vw,52px);margin-bottom:36px}
+.rs-nowgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
+.rs-now{border:1px solid var(--line);padding:26px 24px 30px;min-height:190px;display:flex;flex-direction:column;justify-content:space-between;background:linear-gradient(160deg,#fff,#f4f7fa);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1),border-color .35s,box-shadow .35s}
+.rs-now.on:hover{transform:translateY(-6px);border-color:var(--accent);box-shadow:0 18px 40px -24px rgba(20,50,80,.45)}
+.rs-now span{font-family:Raleway,sans-serif;font-weight:200;font-size:44px;line-height:1;color:var(--accent)}
+.rs-now h4{font-family:Raleway,sans-serif;font-weight:400;font-size:19px;line-height:1.3;margin-top:28px}
+.rs-pubs{padding-top:110px;padding-bottom:110px}
+.rs-pubs h2{font-family:Raleway,sans-serif;font-weight:200;font-size:clamp(28px,4vw,52px);margin-bottom:26px}
+.rs-list{margin-top:26px;border-top:1px solid var(--line)}
+.rs-pub{display:grid;grid-template-columns:74px 1fr 30px;gap:20px;align-items:baseline;padding:22px 8px;border-bottom:1px solid var(--line);text-decoration:none;color:inherit;transition:background .35s,padding .35s,opacity .5s,transform .6s cubic-bezier(.2,.7,.2,1);opacity:0;transform:translateY(22px)}
+.rs-pub.on{opacity:1;transform:none}
+.rs-pub[hidden]{display:none}
+a.rs-pub:hover{background:#f4f6f8;padding-left:20px}
+.rs-pub .y{font-family:Raleway,sans-serif;font-size:22px;font-weight:200;color:var(--accent)}
+.rs-pub b{display:block;font-weight:400;font-size:18px;line-height:1.35}
+.rs-pub small{display:block;color:var(--muted);font-size:14px;margin-top:6px}
+.rs-pub em{font-style:normal;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);display:block;margin-top:8px}
+.rs-pub .ar{color:var(--accent);transition:transform .35s}
+a.rs-pub:hover .ar{transform:translate(4px,-4px)}
+@media(max-width:760px){.rs-pin{grid-template-columns:1fr}.rs-stick{position:static;height:auto;padding:70px 0 10px}.rs-step{min-height:0;padding:34px 0;opacity:1;transform:none}.rs-lab{grid-template-columns:1fr;gap:10px}.rs-pub{grid-template-columns:54px 1fr}.rs-pub .ar{display:none}}
+@media(prefers-reduced-motion:reduce){.rs-in,.rs-pub,.rs-step{opacity:1;transform:none;transition:none}}
+</style><style id="ctcss">
+.ct{display:grid;grid-template-columns:minmax(260px,5fr) 7fr;gap:7vw;padding-top:90px;padding-bottom:110px;align-items:start}
+.ct h2{font-family:Raleway,sans-serif;font-weight:200;font-size:clamp(30px,4.2vw,54px);line-height:1.1;margin-bottom:22px}
+.ct-l{position:sticky;top:110px}
+.ct-mail{margin-top:26px}.ct-mail a{color:var(--accent)}
+.ct-links{margin-top:26px}.ct-links .go{margin-right:20px}
+.ct-note{margin-top:34px;font-size:14px;color:var(--muted);border-left:2px solid var(--accent);padding-left:14px}
+.ct-f{display:grid;gap:22px}
+.ct-f fieldset{border:0;padding:0}
+.ct-f legend,.ct-f label{font-family:Raleway,sans-serif;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);display:block}
+.ct-f input,.ct-f textarea{display:block;width:100%;margin-top:8px;padding:12px 0;border:0;border-bottom:1px solid var(--line);background:none;font:300 17px/1.5 Inter,system-ui,sans-serif;color:var(--ink);text-transform:none;letter-spacing:0;transition:border-color .3s}
+.ct-f input:focus,.ct-f textarea:focus{outline:0;border-color:var(--accent)}
+.ct-chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.ct-chips button{font:inherit;font-size:14px;padding:10px 18px;border:1px solid var(--line);background:none;color:var(--ink);border-radius:999px;cursor:pointer;transition:.3s}
+.ct-chips button:hover{border-color:var(--accent);transform:translateY(-2px)}
+.ct-chips button.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.ct-send{justify-self:start;font-family:Raleway,sans-serif;font-size:13px;letter-spacing:.16em;text-transform:uppercase;padding:16px 34px;border:1px solid var(--ink);background:var(--ink);color:var(--bg);cursor:pointer;transition:.3s}
+.ct-send:hover{background:var(--accent);border-color:var(--accent)}
+.ct-err{color:#b3261e;font-size:14px;min-height:1em}
+.ct-hint{font-size:13px;color:var(--muted)}
+@media(max-width:820px){.ct{grid-template-columns:1fr;padding-top:50px}.ct-l{position:static}}
+</style><style id="hxcss">
+.hx{height:460vh;position:relative;background:#05060a}
+.hx-stage{position:sticky;top:0;height:100vh;overflow:hidden;color:#fff}
+#hxC{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hx-img{position:absolute;opacity:0;transition:opacity .7s;pointer-events:none;box-shadow:0 40px 90px -30px #000}
+.hx-txt{position:absolute;left:max(24px,7vw);top:50%;width:min(36vw,470px);transform:translateY(-40%);opacity:0;pointer-events:none;transition:opacity .6s,transform .8s cubic-bezier(.2,.7,.2,1)}
+.hx-txt.on{opacity:1;transform:translateY(-50%);pointer-events:auto}
+.hx-txt .kick{color:#8fbbe0}
+.hx-txt h2{font-family:Raleway,sans-serif;font-weight:200;font-size:clamp(34px,4.8vw,70px);line-height:1.05;color:#fff;margin-bottom:20px}
+.hx-sub{color:#b8c2cc;margin-bottom:26px;max-width:380px}
+.hx-txt .go{color:#fff;border-color:#8fbbe0}
+.hx-prog{position:absolute;left:max(24px,7vw);bottom:38px;display:flex;gap:8px}
+.hx-prog b{width:26px;height:2px;background:#2a3038;transition:.4s}.hx-prog b.on{width:56px;background:#8fbbe0}
+.hx-scroll{position:absolute;right:max(24px,7vw);bottom:32px;font-family:Raleway,sans-serif;font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:#8a95a0;transition:opacity .5s}
+.hx-scroll:after{content:"";display:block;width:1px;height:34px;background:#8a95a0;margin:10px auto 0;animation:hxs 1.8s infinite}
+@keyframes hxs{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+.hx-stage.moved .hx-scroll{opacity:0}
+.hx-about{display:grid;grid-template-columns:minmax(200px,340px) 1fr;gap:6vw;align-items:center;text-decoration:none;color:inherit;margin-bottom:110px}
+.hx-about img{width:100%;aspect-ratio:4/5;object-fit:cover;transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+.hx-about:hover img{transform:scale(1.03)}
+.hx-about .big{margin-bottom:10px}.hx-about p{margin-bottom:22px}
+.hm{padding-top:110px}
+@media(max-width:820px){.hx-txt{top:auto;bottom:90px;width:auto;right:24px;transform:translateY(12px)}.hx-txt.on{transform:none}.hx-sub{display:none}.hx-txt h2{margin-bottom:14px}.hx-about{grid-template-columns:1fr}.hx-scroll{display:none}}
+.hx.nogl{height:auto}.hx.nogl .hx-stage{position:static;height:auto;padding:60px max(24px,7vw);display:grid;gap:40px}
+.hx.nogl #hxC,.hx.nogl .hx-prog,.hx.nogl .hx-scroll{display:none}
+.hx.nogl .hx-img{position:static;opacity:1;max-width:min(100%,520px);height:auto}
+.hx.nogl .hx-txt{position:static;opacity:1;transform:none;width:auto;pointer-events:auto}
+</style></head>
+<body>
+<header>
+  <a class="brand" href="#home">Matthew Goldman, M.D.</a>
+  <nav aria-label="Main">
+    <a href="#home">Home</a><a href="#about">About</a><a href="#research">Research</a><a href="#photography">Photography</a><a href="#art">Art</a><a href="#contact">Contact</a>
+  </nav>
+</header>
+<main>
+
+<section class="view" id="home">
+  <div class="hx" id="hx">
+    <div class="hx-stage" id="hxStage">
+      <canvas id="hxC" aria-hidden="true"></canvas>
+      <img class="hx-img" id="hxPhoto" src="img/home/photo.jpg" alt="A surgeon wearing a headset under the operating room lights">
+      <img class="hx-img" id="hxArt" src="img/home/art.jpg?2" alt="Lighthouse Mind, AI-generated art of a brain above a night sea sending a beam of light to the horizon">
+      <div class="hx-txt on"><p class="kick">01 · Research</p><h2>I study the brain.</h2><a class="go" href="#research">See the research</a></div>
+      <div class="hx-txt"><p class="kick">02 · Photography</p><h2>I photograph the world around me.</h2><a class="go" href="#photography">See the photographs</a></div>
+      <div class="hx-txt"><p class="kick">03 · Art</p><h2>I use artificial intelligence to communicate cutting-edge research with the community.</h2><a class="go" href="#art">See the art</a></div>
+      <div class="hx-prog"><b class="on"></b><b></b><b></b></div>
+      <div class="hx-scroll">Scroll</div>
+    </div>
+  </div>
+  <div class="wrap hm">
+    <a class="hx-about reveal" href="#about"><img src="img/headshot.jpg" alt="Portrait of Matthew Goldman in a white coat"><div><p class="kick">About</p><p class="big">Matthew Goldman, M.D.</p><p>Neurosurgery resident at Houston Methodist.</p><span class="go">Read my story</span></div></a>
+    <div class="cta reveal"><p class="big">I am always open to collaborators.</p><a class="go" href="#contact">Get in touch</a> <a class="go" href="https://www.instagram.com/matthew__goldman_md/" target="_blank" rel="noopener">Instagram</a></div>
+  </div>
+</section>
+
+<section class="view" id="about">
+  <div class="progress" id="aboutBar"></div>
+  <div class="wrap story">
+    <div class="split hero-intro">
+      <figure class="mask"><img src="img/headshot.jpg" alt="Portrait of Matthew Goldman in a white coat"></figure>
+      <div class="slide-r"><p class="kick">About</p>
+        <p class="lead">I’m a neurosurgery resident, researcher, and father.</p>
+        <p>I’m also a photographer, and I’ve always found art to be a meditative outlet, a way to use my imagination to create.</p>
+        <p>I enjoy the art of teaching, and I teach through art.</p>
+        <p>I have deep respect for the people who took the time to teach and mentor me, and I’m devoted to paying it forward to students and to anyone aspiring to make an impact on patient care.</p></div>
+    </div>
+
+    <blockquote class="bigquote" id="bq">A picture is worth 1,000 words.</blockquote>
+
+    <div class="split chap">
+      <figure class="mask from-l"><img src="img/sidelines.jpg" alt="Matthew Goldman photographing from the sidelines of a tennis match at the University of Florida"></figure>
+      <div class="slide-r"><div class="num">01</div><h3>Photography</h3>
+        <p>I picked up a camera as an undergraduate at the University of Florida, shooting from the sidelines of athletic events and covering stories for the paper.</p></div>
+    </div>
+
+    <div class="split flip chap">
+      <figure class="mask from-r"><img data-src="img-9417_orig.jpeg" alt="Matthew Goldman in scrubs holding a camera up to his eye"></figure>
+      <div class="slide-l"><div class="num">02</div><h3>In the hospital</h3>
+        <p>The camera came with me into medicine. At Shands Hospital I worked as an EEG technician and volunteered as a bereavement photographer in the pediatric ICU.</p>
+        <p>I now photograph in the operating room, and some of those images have been published with a case report.</p>
+        <p><a href="#photography/portraits">See the intraoperative portraits</a></p></div>
+    </div>
+
+    <div class="orrow">
+      <a class="reveal" href="#photography/portraits"><img src="img/portraits/p01.jpg" alt="Portrait of a surgeon in loupes and a headlight, lit against a dark operating room" loading="lazy"></a>
+      <a class="reveal" href="#photography/portraits"><img src="img/portraits/p02.jpg" alt="Two surgeons tying sutures under the operating lights" loading="lazy"></a>
+      <a class="reveal" href="#photography/portraits"><img src="img/science/s14.jpg" alt="Surgeons operating under bright surgical lights in a dark operating room" loading="lazy"></a>
+    </div>
+
+    <div class="aiband" id="about-ai">
+      <div class="num">03</div><h3>Artificial intelligence</h3>
+      <p class="big">I was an early adopter of artificial intelligence in medicine.</p>
+      <p>As a medical student I attended the first AI in healthcare conference held by the UF College of Medicine, and I left it enthusiastic about the future of medicine. I have followed the research closely ever since.</p>
+      <p>Today I use artificial intelligence to improve the practice of medicine, to give my patients better care, and to put the right tools in the hands of the surgeons who need them most.</p>
+      <div class="pubs" id="pubs"></div>
+      <a class="go" href="#research">My publications on artificial intelligence</a>
+    </div>
+
+    <div class="closing">
+      <p class="big">I am always open to collaborators.</p>
+      <p>I am passionate about the art of discovery, and about finding the right questions to ask. Finding out how to answer them comes next.</p>
+      <a class="go" href="#contact">Get in touch</a>
+    </div>
+  </div>
+</section>
+
+<section class="view" id="research">
+  <div class="rs-bar" id="rsBar" hidden></div>
+  <div class="wrap rs-top">
+    <p class="kick">Research</p>
+    <h2>Broadly, I am interested in the following.</h2>
+    <div class="rs-ints" id="rsInts"></div>
+  </div>
+
+  <div class="wrap rs-pubs">
+    <p class="kick rs-in">Publications</p>
+    <h2 class="rs-in" id="rsPubHead">Papers and abstracts</h2>
+    <div class="filters rs-in" id="rsFilters"></div>
+    <div id="pubList" class="rs-list"></div>
+    <p class="rs-in" style="margin-top:36px"><a class="go" href="https://scholar.google.com/citations?user=sCsR5JMAAAAJ" target="_blank" rel="noopener">Full list on Google Scholar</a></p>
+  </div>
+</section>
+
+<section class="view" id="photography">
+  <div class="phero" id="phero">
+    <div class="slides" id="slides"></div>
+    <div class="phero-text"><h1>Photography</h1><p>Sports, wildlife, the operating room, and the families I photograph in the pediatric ICU.</p></div>
+    <a class="down" href="#" id="down" aria-label="Scroll to the series">↓</a>
+  </div>
+  <div class="wrap" id="chapters"></div>
+</section>
+
+<section class="view" id="project">
+  <div class="wrap">
+    <div class="project">
+      <aside><h2 id="pTitle"></h2><div id="pText"></div><p><a href="#photography">All photography</a></p></aside>
+      <div class="mosaic" id="pGrid"></div>
+    </div>
+    <div class="next"><a id="pPrev"></a><a id="pNext"></a></div>
+  </div>
+</section>
+
+<section class="view" id="art">
+  <div class="wrap">
+    <h2>Art</h2>
+    <p class="lead narrow">I use artificial intelligence to make art about the brain.</p>
+    <p class="narrow muted">Making art has always been an outlet for me. It is a meditative way to relax and to use my imagination.</p>
+    <p class="narrow"><a id="igLink" href="https://www.instagram.com/matthew__goldman_md/" target="_blank" rel="noopener">@matthew__goldman_md on Instagram →</a></p>
+    <h3 class="sec">Research art</h3>
+    <p class="narrow muted">Each piece is made with AI from a newly published study and opens to the paper behind it.</p>
+    <div class="filters" id="artFilters"></div>
+    <div class="artgrid" id="artGrid"></div>
+    <h3 class="sec" id="galleries">Galleries</h3>
+    <p class="narrow muted">Pieces from my Instagram, grouped by theme. Open one to read its caption.</p>
+    <div class="filters" id="galTabs"></div>
+    <p class="narrow muted" id="galBlurb"></p>
+    <div class="gal" id="galGrid"></div>
+    <p><button class="more" id="galMore">Show more</button></p>
+    <h3 class="sec">Exhibited</h3>
+    <div class="exh">
+      <figure class="reveal"><img loading="lazy" src="img/exhibit-cns-2024.jpg" alt="Matthew Goldman standing beside his framed artwork of brains among clouds at an exhibit"><figcaption>With my piece at The Art of Neurosurgery exhibit, Congress of Neurological Surgeons, 2024.</figcaption></figure>
+      <figure class="reveal"><img loading="lazy" src="img/exhibit-cns-sign.jpg" alt="The Art of Neurosurgery exhibit sign with framed artworks on the wall behind it"><figcaption>The Art of Neurosurgery exhibit, 2024.</figcaption></figure>
+      <figure class="reveal"><img loading="lazy" src="img/artist.jpg" alt="Matthew Goldman holding his digital painting of a spine and a Featured Showcase Artist certificate"><figcaption>Featured Showcase Artist, UF College of Medicine Research as Art, 2023.</figcaption></figure>
+    </div>
+  </div>
+</section>
+<section class="view" id="piece">
+  <div class="wrap pc">
+    <a class="back" href="#art">← All art</a>
+    <div id="pcBody"></div>
+  </div>
+</section>
+
+<section class="view" id="contact">
+  <div class="wrap ct">
+    <div class="ct-l">
+      <p class="kick">Contact</p>
+      <h2>Tell me who you are and what you have in mind.</h2>
+      <p class="muted">I am always open to collaborators. Pick a reason and I will know how to help before I reply.</p>
+      <p class="ct-mail" id="ctMail" hidden>Or write to me directly: <a id="ctMailLink"></a></p>
+      <p class="ct-links"><a class="go" href="https://www.instagram.com/matthew__goldman_md/" target="_blank" rel="noopener">Instagram</a> <a class="go" href="https://scholar.google.com/citations?user=sCsR5JMAAAAJ" target="_blank" rel="noopener">Google Scholar</a></p>
+      <p class="ct-note">This page is not for medical advice. If you are a patient, please contact the Houston Methodist Department of Neurosurgery.</p>
+    </div>
+    <form class="ct-f" id="ctForm" novalidate>
+      <fieldset><legend>What is this about?</legend>
+        <div class="ct-chips" id="ctWhy"></div>
+      </fieldset>
+      <label>Your name<input name="name" required autocomplete="name"></label>
+      <label>Your email<input name="email" type="email" required autocomplete="email"></label>
+      <label>Institution or organization<input name="org" autocomplete="organization"></label>
+      <label>Your role<input name="role" placeholder="Surgeon, researcher, student, editor…"></label>
+      <label id="ctExtraL" hidden><span id="ctExtraT"></span><input name="extra"></label>
+      <label>Message<textarea name="msg" rows="5" required></textarea></label>
+      <p class="ct-err" id="ctErr" role="alert"></p>
+      <button class="ct-send" type="submit">Write the email</button>
+      <p class="ct-hint">This opens your email app with everything filled in. Nothing is stored on this site.</p>
+    </form>
+  </div>
+</section>
+</main>
+<footer>© 2026 Matthew Goldman. All photographs and artwork are mine unless credited.<br>The home page brain is built from an MRI by <a href="https://commons.wikimedia.org/wiki/File:Parasagittal_MRI_of_human_head_in_patient_with_benign_familial_macrocephaly_prior_to_brain_injury_(ANIMATED).gif">Dwayne Reed, CC BY-SA 3.0, Wikimedia Commons</a></footer>
+
+<dialog id="box" aria-label="Photo viewer">
+  <button id="close" aria-label="Close">×</button>
+  <button id="prev" aria-label="Previous photo">‹</button>
+  <img id="big" alt="">
+  <button id="next" aria-label="Next photo">›</button>
+  <p id="cap"></p>
+  <aside id="info" hidden><p class="d" id="infoD"></p><h4 id="infoT"></h4><p class="x" id="infoX"></p><a id="infoL" target="_blank" rel="noopener">View on Instagram</a></aside>
+</dialog>
+
+<script src="brain-points.js"></script>
+<script src="home.js"></script>
+<script>
+const BASE='img/photo/';
+const g=n=>`goldman-photography-graduation-${n}_orig.jpg`;
+const projects=[
+ {id:'sports',title:'Sports',alt:'Sports photograph',
+  text:['My photography began on the sidelines at the University of Florida, covering athletic events and stories for the paper.'],
+  photos:['football-spring-practice-uf-20185526_2_orig.jpg','florida-vs-kentucky-wtn-4-12-18-matthew-goldman10939_1_orig.jpg','florida-vs-texas-softball-3-24-28-matthewgoldman7435_orig.jpg','florida-vs-alabama-mens-tennis-2018-matthew-goldman11203_orig.jpg','florida-gators-vs-tcu-hornfrogs-2018-matthewoldman4318_1_orig.jpg','florida-vs-kentucky-wtn-4-12-18-matthew-goldman11016_2_orig.jpg','florida-football-spring-practice-2018-matthew-goldman7349_orig.jpg','wellington-vs-gardens-4-6-18-matthew-goldman8430_2_orig.jpg','florida-relays-3-30-18-matthew-goldman7975_1_orig.jpg','i3u6845_1_orig.jpg','180224-gatorsmbk-auburn-2550-mattgoldman_orig.jpg','180224-gatorsmbk-auburn-1851-mattgoldman_orig.jpg','florida-vs-texas-softball-3-24-28-matthewgoldman7512_1_orig.jpg']},
+ {id:'portraits',title:'Intraoperative portraiture',alt:'Operating room photograph',
+  text:['Portraits of surgeons at work in the operating room.','Some of my intraoperative photographs have been published in an academic journal with a case report.'],
+  photos:['img/portraits/p01.jpg','img/portraits/p04.jpg','img/portraits/p02.jpg','img/portraits/p11.jpg','img/portraits/p06.jpg','img/portraits/p10.jpg','img/portraits/p09.jpg','img/portraits/p03.jpg','img/portraits/p05.jpg','img/portraits/p08.jpg','img/portraits/p12.jpg','img/portraits/p07.jpg','img/science/s02.jpg','img/science/s20.jpg','img/science/s15.jpg','img/science/s03.jpg','img/science/s17.jpg','img/science/s14.jpg','img/science/s07.jpg','img/science/s19.jpg','img/science/s11.jpg','img/science/s13.jpg','img/science/s18.jpg','img/science/s08.jpg','img/science/s04.jpg','img/science/s05.jpg','img/science/s06.jpg','img/science/s09.jpg','img/science/s10.jpg','img/science/s12.jpg','img/science/s16.jpg']},
+ {id:'nature',title:'Nature and art',alt:'Nature photograph',
+  text:['Wildlife and close-up studies.'],
+  photos:[g('6_5'),g('8_1'),g('10'),g('2_1'),g('3_3'),g('5_3'),g('11'),g('12'),g('1_4'),g('7_2')]},
+ {id:'bereavement',title:'Bereavement photography',
+  text:['I volunteer as a bereavement photographer in the pediatric ICU.','These photographs are made for the families, as memories to keep, so none are shown here.','If you are interested in learning how to become a bereavement photographer, I am glad to talk with you privately.'],
+  photos:[]}
+];
+const $=id=>document.getElementById(id);
+document.documentElement.classList.add('js');
+document.querySelectorAll('img[data-src]').forEach(i=>i.src=BASE+i.dataset.src);
+document.querySelectorAll('img[data-fallback]').forEach(i=>i.onerror=()=>{i.onerror=null;i.src=BASE+i.dataset.fallback});
+
+const cover=(href,title,inner)=>`<a class="cover" href="${href}"><figure>${inner}</figure><span>${title}</span></a>`;
+const src=f=>f.startsWith('img/')?f:BASE+f;
+const pic=(f,alt)=>`<img loading="lazy" src="${src(f)}" alt="${alt}">`;
+const blurb={sports:'From the sidelines at the University of Florida: tennis, softball, football, track and basketball.',nature:'Frogs, spiders, lizards and birds, photographed up close.',portraits:'Inside the operating room: the lights, the loupes and the people doing the work.',bereavement:'These photographs are made for the families, as memories to keep, so none are shown here. If you are interested in learning how to become a bereavement photographer, I am glad to talk with you privately.'};
+$('chapters').innerHTML=projects.map((p,i)=>{
+  const n=String(i+1).padStart(2,'0');
+  if(!p.photos.length)return `<div class="chapter quiet reveal"><div class="num">${n}</div><h2>${p.title}</h2><p>${blurb[p.id]}</p><a class="go" href="#photography/${p.id}">Read more</a></div>`;
+  const t=p.photos.slice(0,3).map(f=>`<a href="#photography/${p.id}">${pic(f,p.alt)}</a>`).join('');
+  return `<div class="chapter reveal"><div class="shots">${t}</div><div><div class="num">${n}</div><h2>${p.title}</h2><p>${blurb[p.id]}</p><a class="go" href="#photography/${p.id}">View ${p.photos.length} photographs →</a></div></div>`}).join('');
+const heroPics=['img/science/s14.jpg', 'football-spring-practice-uf-20185526_2_orig.jpg', 'goldman-photography-graduation-8_1_orig.jpg', 'img/science/s05.jpg', 'florida-vs-kentucky-wtn-4-12-18-matthew-goldman10939_1_orig.jpg', 'goldman-photography-graduation-4_2_orig.jpg', 'img/science/s15.jpg', 'florida-gators-vs-tcu-hornfrogs-2018-matthewoldman4318_1_orig.jpg', 'goldman-photography-graduation-7_3_orig.jpg', 'img/science/s06.jpg', 'florida-vs-texas-softball-3-24-28-matthewgoldman7435_orig.jpg', 'img/science/s20.jpg', 'goldman-photography-graduation-6_5_orig.jpg', 'img/science/s02.jpg', 'goldman-photography-graduation-3_4_orig.jpg'];
+$('slides').innerHTML=heroPics.map((f,i)=>`<img src="${src(f)}" alt=""${i?'':' class="on"'}>`).join('');
+let hs=0;setInterval(()=>{const im=$('slides').children;im[hs].classList.remove('on');hs=(hs+1)%im.length;im[hs].classList.add('on')},5200);
+$('down').onclick=e=>{e.preventDefault();$('chapters').scrollIntoView({behavior:'smooth'})};
+
+let shots=[],at=0;
+function show(i){at=(i+shots.length)%shots.length;$('big').src=shots[at].src;$('big').alt=shots[at].alt;const s=shots[at],rich=!!s.title;$('box').classList.toggle('rich',rich);$('info').hidden=!rich;
+  if(rich){$('cap').textContent='';$('infoD').textContent=s.date+'  ·  '+(at+1)+' of '+shots.length;$('infoT').textContent=s.title;$('infoX').textContent=s.text||'';$('infoX').hidden=!s.text;$('infoL').href=safe(s.link);$('info').scrollTop=0}
+  else $('cap').textContent=s.cap?s.cap+'  ·  '+(at+1)+' of '+shots.length:''}
+$('pGrid').onclick=e=>{const b=e.target.closest('button');if(!b)return;shots=[...$('pGrid').querySelectorAll('img')];show(shots.indexOf(b.querySelector('img')));$('box').showModal()};
+$('prev').onclick=()=>show(at-1);$('next').onclick=()=>show(at+1);$('close').onclick=()=>$('box').close();
+$('box').onkeydown=e=>{if(e.key==='ArrowLeft')show(at-1);if(e.key==='ArrowRight')show(at+1)};
+let x0=null;
+$('box').ontouchstart=e=>x0=e.touches[0].clientX;
+$('box').ontouchend=e=>{const d=e.changedTouches[0].clientX-x0;if(Math.abs(d)>50)show(at+(d<0?1:-1))};
+
+let io;io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('seen');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+
+
+// about story
+(function(){
+ const bq=$('bq');bq.innerHTML=bq.textContent.split(' ').map((w,i)=>`<span class="w" style="transition-delay:${i*90}ms">${w}</span>`).join(' ');
+ const PUBS=[{"t": "Radiosurgery for intracranial meningiomas: a review of anatomical challenges and an update on the evidence", "a": "MJ Goldman, BS Teh, SS Lo, EB Butler, DS Baskin", "j": "Cancers 17 (1), 45", "y": 2024, "g": "tumor", "u": "https://doi.org/10.3390/cancers17010045"}, {"t": "Assessing survival in non-small cell lung cancer brain metastases after stereotactic radiosurgery: before and after the start of the targetable mutation era", "a": "KL Cole, ER Earl, MC Findlay, BA Sherrod, SA Tenhoeve, J Kunzman, et al.", "j": "Journal of Neuro-Oncology 169 (3), 671-681", "y": 2024, "g": "tumor", "u": "https://doi.org/10.1007/s11060-024-04749-5"}, {"t": "Advances in gene therapy for high-grade glioma: a review of the clinical evidence", "a": "MJ Goldman, AM Baskin, MA Sharpe, DS Baskin", "j": "Expert Review of Neurotherapeutics 24 (9), 879-895", "y": 2024, "g": "tumor", "u": "https://doi.org/10.1080/14737175.2024.2376847"}, {"t": "Charting tomorrow’s healthcare: A traditional literature review for an artificial intelligence-driven future", "a": "BM Fogleman, M Goldman, AB Holland, G Dyess, A Patel", "j": "Cureus 16 (4)", "y": 2024, "g": "ai", "u": "https://doi.org/10.7759/cureus.58032"}, {"t": "Evidence-based educational algorithm “Anki” for optimization of medical education", "a": "M Goldman, J Bryan, B Lucke-Wold", "j": "Journal of Biomed Research 5 (1), 1-7", "y": 2024, "g": "ai", "u": "https://doi.org/10.46439/biomedres.5.037"}, {"t": "Respiratory patterns in neurological injury, pathophysiology, ventilation management, and future innovations: a systematic review", "a": "M Goldman, B Lucke-Wold, J Katz, B Dawoud, A Dagra", "j": "Exploratory research and hypothesis in medicine 8 (4), 338-349", "y": 2023, "g": "injury", "u": "https://doi.org/10.14218/erhm.2022.00081"}, {"t": "Evidence-based algorithm “Anki” for optimization of medical education: the evolution of knowledge retention", "a": "M Goldman, J Bryan, B Lucke-Wold", "j": "Preprints", "y": 2023, "g": "ai", "u": "https://doi.org/10.20944/preprints202307.1955.v1"}, {"t": "Cerebral Dysregulation: A Refined Look at the Process of Disrupted Autoregulation", "a": "B Lucke-Wold, C Small, M Goldman", "j": "Journal of Head Trauma Rehabilitation 37 (6), E545-E546", "y": 2022, "g": "injury", "u": ""}, {"t": "What are we measuring? A refined look at the process of disrupted autoregulation and the limitations of cerebral perfusion pressure in preventing secondary injury after …", "a": "C Small, B Lucke-Wold, C Patel, H Abou-Al-Shaar, R Moor, Y Mehkri, et al.", "j": "Clinical Neurology and Neurosurgery 221, 107389", "y": 2022, "g": "injury", "u": "https://doi.org/10.1016/j.clineuro.2022.107389"}, {"t": "Steroid utility, immunotherapy, and brain tumor management: an update on conflicting therapies", "a": "M Goldman, B Lucke-Wold, M Martinez-Sosa, J Katz, Y Mehkri, J Valisno, et al.", "j": "Exploration of Targeted Anti-tumor Therapy", "y": 2022, "g": "tumor", "u": "https://doi.org/10.37349/etat.2022.00106"}, {"t": "Depression & Neurotoxicity in a Population of Brain Tumor Patients Treated with a Short Course of Prophylactic Levetiracetam (P1-1. Virtual)", "a": "M Goldman, K Melnick, M Hodik, Y Wang, M Rahman, J Cibula", "j": "Neurology 98 (18_supplement), 3584", "y": 2022, "g": "tumor", "u": "https://doi.org/10.1212/wnl.98.18_supplement.3584"}, {"t": "Spinal cord injury: a review of current management considerations and emerging treatments", "a": "M Michel, M Goldman, R Peart, M Martinez, R Reddy", "j": "Journal of neurological sciences and research 2 (1)", "y": 2022, "g": "injury", "u": "https://doi.org/10.52793/jnsr.2022.2(1)-14"}, {"t": "High altitude cerebral edema: improving treatment options", "a": "R Zelmanovich, K Pierre, P Felisma, D Cole, M Goldman, B Lucke-Wold", "j": "Biologics 2 (1), 81-91", "y": 2022, "g": "injury", "u": "https://doi.org/10.3390/biologics2010007"}, {"t": "Curvularia and the Brain: Case Demonstration of Optimal Management", "a": "M Goldman, R Reddy, B Lucke-Wold, A Barpujari, M Cameron, K Porche, et al.", "j": "Archives of emergency medicine and critical care 6 (1)", "y": 2022, "g": "injury", "u": ""}];window.PUBS=PUBS;
+ const AI_PUBS=[{year:'2024',title:'Charting tomorrow’s healthcare: A traditional literature review for an artificial intelligence-driven future',url:'https://www.cureus.com/articles/244834-charting-tomorrows-healthcare-a-traditional-literature-review-for-an-artificial-intelligence-driven-future.pdf'}];
+ $('pubs').innerHTML=AI_PUBS.map(p=>`<a class="pub" href="${p.url}" target="_blank" rel="noopener"><small>${p.year}</small>${p.title}</a>`).join('');
+ const bar=$('aboutBar');
+ addEventListener('scroll',()=>{const h=document.documentElement;bar.style.width=($('about').classList.contains('on')?Math.min(100,scrollY/(h.scrollHeight-innerHeight)*100):0)+'%'},{passive:true});
+
+ const io2=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('seen');io2.unobserve(e.target)}}),{threshold:.2});
+ document.querySelectorAll('#about .slide-l,#about .slide-r,#about .mask,#about .bigquote').forEach(el=>io2.observe(el));
+})();
+
+// art feed
+const safe=u=>{try{return new URL(u).protocol==='https:'?u:null}catch(e){return null}};
+const E=(t,txt,at)=>{const e=document.createElement(t);if(txt!=null)e.textContent=txt;if(at)for(const k in at)e.setAttribute(k,at[k]);return e};
+let FEED={pieces:[]};const HIDE=['dystonia-dbsnet-gpi-dbs'];const FEAT='scc-dbs-depression';const trim=f=>(f.pieces=f.pieces.filter(p=>!HIDE.includes(p.slug)),f.pieces.sort((x,y)=>(y.slug===FEAT)-(x.slug===FEAT)),f.pieces.forEach(p=>{if(p.art&&p.art.alt)p.art.alt=p.art.alt.replace(/^Oil-style painting/,'AI-generated oil-style image')}),f);
+const okFeed=f=>f&&f.version===1&&Array.isArray(f.pieces)&&f.pieces.length>0;
+async function loadFeed(){
+  try{const r=await fetch('feed.json');const f=await r.json();if(okFeed(f)){FEED=trim(f);route()}}catch(e){}
+  try{const c=new AbortController();const t=setTimeout(()=>c.abort(),5000);
+    const r=await fetch('https://raw.githubusercontent.com/Dr-Goldman/papa-pituitary-media/main/site/feed.json',{signal:c.signal});clearTimeout(t);
+    if(r.ok){const f=await r.json();if(okFeed(f)){FEED=trim(f);route()}}}catch(e){}
+}
+let topic='';
+function renderGrid(){
+  const P=FEED.pieces,cnt={};P.forEach(p=>(p.topics||[]).forEach(t=>cnt[t]=(cnt[t]||0)+1));
+  const ts=Object.keys(cnt).filter(t=>cnt[t]>=2);
+  const fb=$('artFilters');fb.replaceChildren();
+  if(ts.length){[''].concat(ts).forEach(t=>{const b=E('button',t||'All');if(t===topic)b.className='on';b.onclick=()=>{topic=t;renderGrid()};fb.append(b)})}
+  const g=$('artGrid');g.replaceChildren();
+  P.filter(p=>!topic||(p.topics||[]).includes(topic)).forEach(p=>{
+    const a=E('a',null,{class:'acard',href:'#art/'+p.slug}),f=E('figure');
+    if(p.art&&safe(p.art.image)){const im=E('img',null,{src:p.art.image,alt:p.art.alt||'',loading:'lazy',width:p.art.width||1080,height:p.art.height||1350});f.append(im)}
+    a.append(f,E('h4',p.art&&p.art.title||''));
+    const meta=[p.paper&&p.paper.journal,p.paper&&p.paper.year].filter(Boolean).join(', ');
+    if(meta)a.append(E('p',meta));
+    g.append(a)});
+}
+function bodyText(summary){
+  const box=document.createDocumentFragment();
+  summary.split(/\n\s*\n/).forEach(blk=>{
+    let ul=null;
+    blk.split('\n').forEach(line=>{
+      if(line.startsWith('- ')){if(!ul){ul=E('ul');box.append(ul)}ul.append(E('li',line.slice(2)))}
+      else if(line.trim()){ul=null;box.append(E('p',line))}
+    })});
+  return box;
+}
+function renderLatest(){const r=$('homeLatest');r.replaceChildren();FEED.pieces.slice(-3).reverse().forEach(p=>{if(!safe(p.art.image))return;const a=E('a',null,{href:'#art/'+p.slug}),f=E('figure');f.append(E('img',null,{src:p.art.image,alt:p.art.alt||'',loading:'lazy'}));a.append(f,E('p',p.art.title));r.append(a)})}
+function renderPiece(slug){
+  const P=FEED.pieces,i=P.findIndex(p=>p.slug===slug),root=$('pcBody');root.replaceChildren();
+  if(i<0){root.append(E('p','This piece is not in the gallery yet.'));return}
+  const p=P[i],art=p.art||{},pp=p.paper||{};
+  document.title=(art.title||'Art')+' | Matthew Goldman, M.D.';
+  root.append(E('h2',art.title||''));
+  if(safe(art.image))root.append(E('img',null,{class:'hero',src:art.image,alt:art.alt||'',width:art.width||1080,height:art.height||1350}));
+  if(art.credit)root.append(E('div',art.credit,{class:'cap'}));
+  if(art.represents){root.append(E('h3','What it represents'),E('p',art.represents))}
+  if(pp.title){
+    const st=E('div',null,{class:'study'});
+    st.append(E('b',pp.title));
+    const m=[pp.authors,[pp.journal,pp.year].filter(Boolean).join(', ')].filter(Boolean).join('. ');
+    if(m)st.append(E('div',m));
+    if(safe(pp.url))st.append(E('a','Read the paper',{class:'btn',href:pp.url,target:'_blank',rel:'noopener'}));
+    if(safe(pp.correctionUrl))st.append(E('a','Published correction',{class:'btn',href:pp.correctionUrl,target:'_blank',rel:'noopener'}));
+    root.append(E('h3','The study'),st);
+  }
+  const items=[{image:art.image,alt:art.alt,credit:art.credit,license:null}].concat(p.slides||[]).filter(x=>safe(x.image));
+  if(items.length>1){
+    root.append(E('h3','Click through the slides'));
+    const car=E('div',null,{class:'car',tabindex:'0'}),im=E('img'),l=E('button','‹',{class:'l','aria-label':'Previous slide'}),r=E('button','›',{class:'r','aria-label':'Next slide'}),n=E('div',null,{class:'n'}),cr=E('div',null,{class:'ccred'});
+    let k=0;
+    const go=j=>{k=(j+items.length)%items.length;const it=items[k];im.src=it.image;im.alt=it.alt||'';n.textContent=(k+1)+' of '+items.length;
+      cr.replaceChildren();if(it.credit){if(safe(it.creditUrl))cr.append(E('a',it.credit,{href:it.creditUrl,target:'_blank',rel:'noopener'}));else cr.append(document.createTextNode(it.credit));if(it.license)cr.append(document.createTextNode(' · '+it.license))}};
+    l.onclick=()=>go(k-1);r.onclick=()=>go(k+1);
+    car.onkeydown=e=>{if(e.key==='ArrowLeft')go(k-1);if(e.key==='ArrowRight')go(k+1)};
+    let sx=null;car.ontouchstart=e=>sx=e.touches[0].clientX;car.ontouchend=e=>{const d=e.changedTouches[0].clientX-sx;if(Math.abs(d)>50)go(k+(d<0?1:-1))};
+    im.onclick=()=>{shots=items.map(x=>({src:x.image,alt:x.alt||''}));show(k);$('box').showModal()};
+    car.append(im,l,r,n);root.append(car,cr);go(0);
+  }
+  if(p.summary){root.append(E('h3','The findings'),bodyText(p.summary))}
+  if(safe(p.instagramUrl)){const ip=E('p');ip.append(E('a','See the post on Instagram',{href:p.instagramUrl,target:'_blank',rel:'noopener'}));root.append(ip)}
+  const a=P[(i+P.length-1)%P.length],b=P[(i+1)%P.length],pn=E('div',null,{class:'pn'});
+  pn.append(E('a','← '+(a.art&&a.art.title||''),{href:'#art/'+a.slug}),E('a',(b.art&&b.art.title||'')+' →',{href:'#art/'+b.slug}));
+  root.append(pn);
+}
+
+// galleries
+let GAL=[],galAt=0,galN=0;const galIO=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('pop');galIO.unobserve(e.target)}}),{threshold:.08});
+function renderGal(reset){
+  if(!GAL.length)return;
+  const g=GAL[galAt],tabs=$('galTabs');
+  if(reset){galN=0;tabs.replaceChildren();GAL.forEach((x,i)=>{const b=E('button',x.title);if(i===galAt)b.className='on';b.onclick=()=>{galAt=i;renderGal(true)};tabs.append(b)});
+    $('galBlurb').textContent=g.blurb;$('galGrid').replaceChildren()}
+  const gg=$('galGrid'),next=g.items.slice(galN,galN+24);
+  next.forEach(it=>{const b=E('button',null,{'aria-label':'Open artwork'});const sp=E('span');sp.append(E('b',it.c||''),E('i',it.d||''));b.append(E('img',null,{src:it.t,alt:it.a,loading:'lazy'}),sp);b.style.transitionDelay=(gg.children.length%8*60)+'ms';gg.append(b);galIO.observe(b)});
+  galN+=next.length;$('galMore').hidden=galN>=g.items.length;
+}
+$('galMore').onclick=()=>renderGal(false);
+$('galGrid').onclick=e=>{const b=e.target.closest('button');if(!b)return;const all=[...$('galGrid').querySelectorAll('button')];shots=GAL[galAt].items.slice(0,all.length).map(x=>({src:x.f,alt:x.a,title:x.c,text:x.x,date:x.d,link:x.u}));show(all.indexOf(b));$('box').showModal()};
+fetch('galleries.json').then(r=>r.json()).then(d=>{GAL=d.galleries;renderGal(true)}).catch(()=>{});
+
+// research page
+const RS_ICO={peds:'<ellipse cx="24" cy="24" rx="13" ry="16"/><path d="M24 8v9M24 23v17M11.5 20q6 2 10-1M36.5 20q-6 2-10-1M24 17l-2.5 3 2.5 3 2.5-3z"/>',functional:'<path d="M14 31c-5-1-8-6-6-11 1-5 6-8 11-8 3-3 9-3 12 0 5 0 9 4 9 9 0 5-3 9-8 10-2 3-7 4-10 2-3 1-6 0-8-2z"/><path d="M40 6L25 23"/><circle cx="25" cy="23" r="1.6"/><path d="M33 12l2 2M30 15.5l2 2M27 19l2 2"/>',ai:'<circle cx="9" cy="14" r="3"/><circle cx="9" cy="34" r="3"/><circle cx="24" cy="9" r="3"/><circle cx="24" cy="24" r="3"/><circle cx="24" cy="39" r="3"/><circle cx="39" cy="24" r="3"/><path d="M12 14l9-4M12 15l9 8M12 33l9-8M12 35l9 3M27 10l9 12M27 24h9M27 38l9-12"/>',tumor:'<path d="M14 31c-5-1-8-6-6-11 1-5 6-8 11-8 3-3 9-3 12 0 5 0 9 4 9 9 0 5-3 9-8 10-2 3-7 4-10 2-3 1-6 0-8-2z"/><circle cx="27" cy="20" r="5"/><path d="M27 12v4M27 24v4M19 20h4M31 20h4"/>',art:'<rect x="7" y="9" width="34" height="30" rx="1"/><rect x="12" y="14" width="24" height="20"/><path d="M12 30l7-7 5 5 4-3 8 7"/><circle cx="30" cy="19" r="2"/>',teaching:'<path d="M24 13c-4-3-10-4-16-3v26c6-1 12 0 16 3 4-3 10-4 16-3V10c-6-1-12 0-16 3zM24 13v26"/><path d="M12 17c3 0 6 .5 8 2M12 23c3 0 6 .5 8 2M36 17c-3 0-6 .5-8 2M36 23c-3 0-6 .5-8 2"/>'};
+const RS_INT=[
+ ['Pediatric neurosurgery','Hydrocephalus and craniosynostosis.','','peds'],
+ ['Functional and stereotactic neurosurgery','Including spinal cord injury.','','functional'],
+ ['Artificial intelligence in medicine','How AI can be used in clinical practice and in education.','ai','ai'],
+ ['Brain tumors','Radiosurgery, gene therapy and immunotherapy.','tumor','tumor'],
+ ['Art and medicine','Using art to communicate new research.','#art','art'],
+ ['Teaching in neurosurgery','I enjoy the art of teaching, and I teach through art.','','teaching']];
+const RS_G={all:'All',tumor:'Brain tumors',ai:'AI and education',injury:'Neurological injury and critical care'};
+let rsF='all',rsIO,rsStepIO;
+function rsList(){const L=$('pubList');L.replaceChildren();PUBS.forEach(p=>{if(rsF!=='all'&&p.g!==rsF)return;const r=E(p.u?'a':'div',null,p.u?{href:p.u,target:'_blank',rel:'noopener',class:'rs-pub'}:{class:'rs-pub'});const m=E('div');m.append(E('b',p.t),E('small',p.a+(p.j?'. '+p.j:'')),E('em',RS_G[p.g]));r.append(E('span',String(p.y),{class:'y'}),m,E('span',p.u?'↗':'',{class:'ar'}));L.append(r);rsIO&&rsIO.observe(r)});
+ [...$('rsFilters').children].forEach(b=>b.classList.toggle('on',b.dataset.g===rsF))}
+function rsInit(){if(rsIO)return;
+ rsIO=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');rsIO.unobserve(e.target)}}),{threshold:.1});
+ document.querySelectorAll('#research .rs-in').forEach(e=>rsIO.observe(e));
+ const st=$('rsInts');
+ RS_INT.forEach(x=>{const d=E('div',null,{class:'rs-int'});const ic=E('div',null,{class:'rs-ico','aria-hidden':'true'});ic.innerHTML='<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">'+RS_ICO[x[3]]+'</svg>';d.append(ic,E('h4',x[0]),E('p',x[1]));
+  if(x[2]){const a=E('a',x[2][0]==='#'?'See the art':'See the papers',{href:x[2][0]==='#'?x[2]:'#research'});if(x[2][0]!=='#')a.onclick=ev=>{ev.preventDefault();rsF=x[2];rsList();$('rsPubHead').scrollIntoView({behavior:'smooth'})};d.append(a)}
+  st.append(d)});
+ Object.keys(RS_G).forEach(g=>{const b=E('button',RS_G[g]);b.dataset.g=g;b.onclick=()=>{rsF=g;rsList()};$('rsFilters').append(b)});
+ rsList();
+
+}
+
+// contact
+const CT_EMAIL=['mjg.goldman','gmail.com'].join('@');
+const CT_WHY=[['Research collaboration','Project or question in one line'],['Speaking or teaching','Event and date'],['Photography','What the photographs are for'],['Art','Which piece, or the study you would like turned into art'],['Media','Outlet and deadline'],['Something else','']];
+let ctWhy='';
+if(CT_EMAIL){$('ctMail').hidden=false;$('ctMailLink').textContent=CT_EMAIL;$('ctMailLink').href='mailto:'+CT_EMAIL}
+CT_WHY.forEach(w=>{const b=E('button',w[0],{type:'button'});b.onclick=()=>{ctWhy=w[0];[...$('ctWhy').children].forEach(x=>x.classList.toggle('on',x===b));$('ctExtraL').hidden=!w[1];$('ctExtraT').textContent=w[1]};$('ctWhy').append(b)});
+$('ctForm').onsubmit=e=>{e.preventDefault();const f=e.target,v=n=>f.elements[n].value.trim(),err=$('ctErr');
+ if(!ctWhy){err.textContent='Please choose what this is about.';return}
+ if(!v('name')||!v('msg')||!f.elements.email.checkValidity()||!v('email')){err.textContent='Please add your name, a valid email and a message.';return}
+ if(!CT_EMAIL){err.textContent='The contact address is not set up yet.';return}
+ err.textContent='';
+ const extra=$('ctExtraL').hidden||!v('extra')?'':$('ctExtraT').textContent+': '+v('extra')+'\n';
+ const body='Reason: '+ctWhy+'\nName: '+v('name')+'\nEmail: '+v('email')+'\nInstitution: '+(v('org')||'-')+'\nRole: '+(v('role')||'-')+'\n'+extra+'\n'+v('msg');
+ location.href='mailto:'+CT_EMAIL+'?subject='+encodeURIComponent('['+ctWhy+'] '+v('name')+(v('org')?', '+v('org'):''))+'&body='+encodeURIComponent(body)};
+
+function route(){
+  const [page,sub]=(location.hash.slice(1)||'home').split('/');
+  const i=projects.findIndex(p=>p.id===sub);
+  let id=$(page)?page:'home';
+  if(page==='photography'&&i>-1){
+    id='project';const p=projects[i],n=projects.length;
+    $('pTitle').textContent=p.title;
+    $('pText').innerHTML=p.text.map(t=>`<p>${t}</p>`).join('');
+    $('pGrid').innerHTML=p.photos.map((f,k)=>`<button aria-label="Open photo ${k+1}">${pic(f,p.alt+' '+(k+1))}</button>`).join('');
+    const a=projects[(i+n-1)%n],b=projects[(i+1)%n];
+    $('pPrev').href='#photography/'+a.id;$('pPrev').textContent='← '+a.title;
+    $('pNext').href='#photography/'+b.id;$('pNext').textContent=b.title+' →';
+  }
+  if(page==='art'){if(sub){id='piece';renderPiece(sub)}else{renderGrid();document.title='Matthew Goldman, M.D.'}}else document.title='Matthew Goldman, M.D.';
+  if(id==='research')rsInit();
+  document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id===id));
+  window.homeFx&&(id==='home'?homeFx.start():homeFx.stop());
+  document.body.classList.toggle('dark',id==='art'||id==='piece');
+  document.querySelectorAll('nav a').forEach(a=>a.getAttribute('href')==='#'+(id==='project'?'photography':id==='piece'?'art':id)?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+  $('box').close();scrollTo(0,0);
+}
+addEventListener('hashchange',route);route();loadFeed();
+</script>
+</body>
+</html>

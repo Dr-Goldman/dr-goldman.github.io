@@ -1,0 +1,784 @@
+{
+ "galleries": [
+  {
+   "id": "sur",
+   "title": "Surrealism",
+   "blurb": "Surreal images of the brain. This is most of what I make.",
+   "items": [
+    {
+     "t": "img/ig/t/C2cx_rhuYeB.jpg",
+     "f": "img/ig/C2cx_rhuYeB.jpg",
+     "a": "AI-generated artwork: Meathead",
+     "c": "Meathead",
+     "x": "",
+     "d": "January 23, 2024",
+     "u": "https://www.instagram.com/p/C2cx_rhuYeB/"
+    },
+    {
+     "t": "img/ig/t/CyG8ErSAsCU.jpg",
+     "f": "img/ig/CyG8ErSAsCU.jpg",
+     "a": "AI-generated artwork: Brain waves",
+     "c": "Brain waves",
+     "x": "",
+     "d": "October 7, 2023",
+     "u": "https://www.instagram.com/p/CyG8ErSAsCU/"
+    },
+    {
+     "t": "img/ig/t/CxEIpcEugCz.jpg",
+     "f": "img/ig/CxEIpcEugCz.jpg",
+     "a": "AI-generated artwork: Lost in a sea of thought",
+     "c": "Lost in a sea of thought",
+     "x": "",
+     "d": "September 11, 2023",
+     "u": "https://www.instagram.com/p/CxEIpcEugCz/"
+    },
+    {
+     "t": "img/ig/t/C2YJuRPgetv.jpg",
+     "f": "img/ig/C2YJuRPgetv.jpg",
+     "a": "AI-generated artwork: Trapped in your own thoughts",
+     "c": "Trapped in your own thoughts",
+     "x": "",
+     "d": "January 21, 2024",
+     "u": "https://www.instagram.com/p/C2YJuRPgetv/"
+    },
+    {
+     "t": "img/ig/t/C3lmFMgMbex.jpg",
+     "f": "img/ig/C3lmFMgMbex.jpg",
+     "a": "AI-generated artwork: Trapped in a thought loop",
+     "c": "Trapped in a thought loop",
+     "x": "",
+     "d": "February 20, 2024",
+     "u": "https://www.instagram.com/p/C3lmFMgMbex/"
+    },
+    {
+     "t": "img/ig/t/C1f39Vzte3K.jpg",
+     "f": "img/ig/C1f39Vzte3K.jpg",
+     "a": "AI-generated artwork: Intrusive thoughts",
+     "c": "Intrusive thoughts",
+     "x": "",
+     "d": "December 30, 2023",
+     "u": "https://www.instagram.com/p/C1f39Vzte3K/"
+    },
+    {
+     "t": "img/ig/t/C3IcRI8sVnn.jpg",
+     "f": "img/ig/C3IcRI8sVnn.jpg",
+     "a": "AI-generated artwork: Brainstorming",
+     "c": "Brainstorming",
+     "x": "",
+     "d": "February 9, 2024",
+     "u": "https://www.instagram.com/p/C3IcRI8sVnn/"
+    },
+    {
+     "t": "img/ig/t/C2-WGuTuxua.jpg",
+     "f": "img/ig/C2-WGuTuxua.jpg",
+     "a": "AI-generated artwork: Depth of thought",
+     "c": "Depth of thought",
+     "x": "",
+     "d": "February 5, 2024",
+     "u": "https://www.instagram.com/p/C2-WGuTuxua/"
+    },
+    {
+     "t": "img/ig/t/C249C-fulO2.jpg",
+     "f": "img/ig/C249C-fulO2.jpg",
+     "a": "AI-generated artwork: Cerebral city",
+     "c": "Cerebral city",
+     "x": "",
+     "d": "February 3, 2024",
+     "u": "https://www.instagram.com/p/C249C-fulO2/"
+    },
+    {
+     "t": "img/ig/t/C3DXG7VrYv8.jpg",
+     "f": "img/ig/C3DXG7VrYv8.jpg",
+     "a": "AI-generated artwork: The Final Frontier",
+     "c": "The Final Frontier",
+     "x": "",
+     "d": "February 7, 2024",
+     "u": "https://www.instagram.com/p/C3DXG7VrYv8/"
+    },
+    {
+     "t": "img/ig/t/C1XVk6JOS81.jpg",
+     "f": "img/ig/C1XVk6JOS81.jpg",
+     "a": "AI-generated artwork: Imagine exploring the blackness of space in a brain ship",
+     "c": "Imagine exploring the blackness of space in a brain ship",
+     "x": "",
+     "d": "December 27, 2023",
+     "u": "https://www.instagram.com/p/C1XVk6JOS81/"
+    },
+    {
+     "t": "img/ig/t/CxqHuFHApSA.jpg",
+     "f": "img/ig/CxqHuFHApSA.jpg",
+     "a": "AI-generated artwork: Some intergalactic neurons this fine Tuesday morning",
+     "c": "Some intergalactic neurons this fine Tuesday morning",
+     "x": "",
+     "d": "September 26, 2023",
+     "u": "https://www.instagram.com/p/CxqHuFHApSA/"
+    },
+    {
+     "t": "img/ig/t/Cy__UWVApYC.jpg",
+     "f": "img/ig/Cy__UWVApYC.jpg",
+     "a": "AI-generated artwork: Color of thought",
+     "c": "Color of thought",
+     "x": "",
+     "d": "October 29, 2023",
+     "u": "https://www.instagram.com/p/Cy__UWVApYC/"
+    },
+    {
+     "t": "img/ig/t/CzO_TTZump9.jpg",
+     "f": "img/ig/CzO_TTZump9.jpg",
+     "a": "AI-generated artwork: Reflections",
+     "c": "Reflections",
+     "x": "",
+     "d": "November 4, 2023",
+     "u": "https://www.instagram.com/p/CzO_TTZump9/"
+    },
+    {
+     "t": "img/ig/t/CzZLBO_uic6.jpg",
+     "f": "img/ig/CzZLBO_uic6.jpg",
+     "a": "AI-generated artwork: Gilded cognition",
+     "c": "Gilded cognition",
+     "x": "",
+     "d": "November 8, 2023",
+     "u": "https://www.instagram.com/p/CzZLBO_uic6/"
+    },
+    {
+     "t": "img/ig/t/C0HvmrpAZPe.jpg",
+     "f": "img/ig/C0HvmrpAZPe.jpg",
+     "a": "AI-generated artwork: The legendary brains of Venice",
+     "c": "The legendary brains of Venice",
+     "x": "",
+     "d": "November 26, 2023",
+     "u": "https://www.instagram.com/p/C0HvmrpAZPe/"
+    },
+    {
+     "t": "img/ig/t/C0cY8ojurrN.jpg",
+     "f": "img/ig/C0cY8ojurrN.jpg",
+     "a": "AI-generated artwork: Imagine if Chicago’s Bean was The Brain instead",
+     "c": "Imagine if Chicago’s Bean was The Brain instead",
+     "x": "",
+     "d": "December 4, 2023",
+     "u": "https://www.instagram.com/p/C0cY8ojurrN/"
+    },
+    {
+     "t": "img/ig/t/C2P9ScEObLu.jpg",
+     "f": "img/ig/C2P9ScEObLu.jpg",
+     "a": "AI-generated artwork: Hippocampus in the wild",
+     "c": "Hippocampus in the wild",
+     "x": "",
+     "d": "January 18, 2024",
+     "u": "https://www.instagram.com/p/C2P9ScEObLu/"
+    },
+    {
+     "t": "img/ig/t/C2iFuy2On-O.jpg",
+     "f": "img/ig/C2iFuy2On-O.jpg",
+     "a": "AI-generated artwork: Snakes on a brain",
+     "c": "Snakes on a brain",
+     "x": "",
+     "d": "January 25, 2024",
+     "u": "https://www.instagram.com/p/C2iFuy2On-O/"
+    },
+    {
+     "t": "img/ig/t/C1w5gz9OjNu.jpg",
+     "f": "img/ig/C1w5gz9OjNu.jpg",
+     "a": "AI-generated artwork: Time is brain 🧠⏰",
+     "c": "Time is brain 🧠⏰",
+     "x": "",
+     "d": "January 6, 2024",
+     "u": "https://www.instagram.com/p/C1w5gz9OjNu/"
+    },
+    {
+     "t": "img/ig/t/C3srvLouFBf.jpg",
+     "f": "img/ig/C3srvLouFBf.jpg",
+     "a": "AI-generated artwork: Dreaming through the scope🔬🧠",
+     "c": "Dreaming through the scope🔬🧠",
+     "x": "Operating microscopes and OR lights make brains larger than life",
+     "d": "February 23, 2024",
+     "u": "https://www.instagram.com/p/C3srvLouFBf/"
+    },
+    {
+     "t": "img/ig/t/DPenwj9DhYE.jpg",
+     "f": "img/ig/DPenwj9DhYE.jpg",
+     "a": "AI-generated artwork: Flight of ideas",
+     "c": "Flight of ideas",
+     "x": "",
+     "d": "October 6, 2025",
+     "u": "https://www.instagram.com/p/DPenwj9DhYE/"
+    },
+    {
+     "t": "img/ig/t/DELVYejSp0O.jpg",
+     "f": "img/ig/DELVYejSp0O.jpg",
+     "a": "AI-generated artwork: CSF leak💧",
+     "c": "CSF leak💧",
+     "x": "",
+     "d": "December 29, 2024",
+     "u": "https://www.instagram.com/p/DELVYejSp0O/"
+    },
+    {
+     "t": "img/ig/t/DGyobk3ywNi.jpg",
+     "f": "img/ig/DGyobk3ywNi.jpg",
+     "a": "AI-generated artwork: Rhoton’s rhombencephalon rodeo",
+     "c": "Rhoton’s rhombencephalon rodeo",
+     "x": "",
+     "d": "March 4, 2025",
+     "u": "https://www.instagram.com/p/DGyobk3ywNi/"
+    }
+   ]
+  },
+  {
+   "id": "edu",
+   "title": "Research and teaching",
+   "blurb": "Images I made to explain a study or a concept. Open one to read the post it went with.",
+   "items": [
+    {
+     "t": "img/ig/t/CpNuRJ3ugow.jpg",
+     "f": "img/ig/CpNuRJ3ugow.jpg",
+     "a": "AI-generated artwork: This is my AI-generated rendition of how the Stroke-Mobile will look like speeding towards a…",
+     "c": "This is my AI-generated rendition of how the Stroke-Mobile will look like speeding towards a…",
+     "x": "This is my AI-generated rendition of how the Stroke-Mobile will look like speeding towards a clotted MCA\n\nMaybe one day these mobile stroke centers be standard across the country. Clever way to deliver prompt stroke intervention to rural communities distant from large stroke centers.\n\nI’d be interested to look at stroke outcome data before and after implementing the new technology!",
+     "d": "February 28, 2023",
+     "u": "https://www.instagram.com/p/CpNuRJ3ugow/"
+    },
+    {
+     "t": "img/ig/t/CuSQbeKASj6.jpg",
+     "f": "img/ig/CuSQbeKASj6.jpg",
+     "a": "AI-generated artwork: Celebrating Fourth of July with an article on fourth ventricle stenting!",
+     "c": "Celebrating Fourth of July with an article on fourth ventricle stenting!",
+     "x": "Recent case series concludes fourth ventricle stenting (FVS) may be an effective approach to relieve syringomyelia. The ventricular catheter of an Ommaya reservoir (Medtronic, Inc.) was used as a stent in a series of 4 cases reviewed here.\n\nFVS ensures the CSF flow from the fourth ventricle. To date, no consensus exists regarding the indications and the treatment modality for persistent, progressive, or recurrent syringomyelia after FMD (foramen magnum decompression).\n\nThe indications of FVS include redo-FMD after failure of the rst operation, especially after the foramen of Magendie had been re-occluded by arachnoid adhesions or a scar, with obstructive hydrocephalus, and the patency of the CSF circulation at the foramen magnum could not be ensured after FMD. However, a long-term follow-up duration is necessary …",
+     "d": "July 4, 2023",
+     "u": "https://www.instagram.com/p/CuSQbeKASj6/"
+    },
+    {
+     "t": "img/ig/t/Cu5ResIguOC.jpg",
+     "f": "img/ig/Cu5ResIguOC.jpg",
+     "a": "AI-generated artwork: Attention is our most valuable resource, and when directed properly it can help patients in…",
+     "c": "Attention is our most valuable resource, and when directed properly it can help patients in…",
+     "x": "Attention is our most valuable resource, and when directed properly it can help patients in severe pain!\n\nVirtual reality distractive immersion has been used as a pain reliever for acute burn pain patients during dressing changes.\n\nBurn patients report 35–50% reductions in pain while in a distracting immersive VR, and fMRI brain scans show associated reductions in pain-related brain activity during VR.\n\nVR is thought to reduce pain by directing patients’ attention into the virtual world, leaving less attention available to process incoming neural signals from pain receptors.\n\nWhen in VR, the patient has less attention available to process incoming signals from pain receptors.\n\nAs a result, patients report less pain while in VR, they spend less time thinking about their pain during VR\n\nLove this tech! What an idea! …",
+     "d": "July 19, 2023",
+     "u": "https://www.instagram.com/p/Cu5ResIguOC/"
+    },
+    {
+     "t": "img/ig/t/CvGIqUxA3H0.jpg",
+     "f": "img/ig/CvGIqUxA3H0.jpg",
+     "a": "AI-generated artwork: The insula plays a pivotal role in diverse functions crucial to human experiences.",
+     "c": "The insula plays a pivotal role in diverse functions crucial to human experiences.",
+     "x": "Acting as the \"emotional GPS,\" it helps us navigate our feelings, empathy, and social interactions by processing emotions and bodily sensations.\n\nAdditionally, the insula assists in decision-making, contributing to our ability to make choices that align with our values and emotional states, making it a remarkable and indispensable brain hub.\n\nThe classic transopercular or transsylvian approach to insular gliomas removes the tumor laterally through the insular cortex.\n\nThis study describes a new anteroposterior approach through the frontal isthmus for insular glioma surgery.\n\nThe study included 59 ptaients,  twenty-two cases were Yaşargil type 3A/B, and 37 cases were Yaşargil type 5A/B.\n\nWith this new approach, the insular tumor can be accessed via the enlarged isthmus. This avoids the creation of an insu …",
+     "d": "July 24, 2023",
+     "u": "https://www.instagram.com/p/CvGIqUxA3H0/"
+    },
+    {
+     "t": "img/ig/t/CvkghwXA1ev.jpg",
+     "f": "img/ig/CvkghwXA1ev.jpg",
+     "a": "AI-generated artwork: Get em' up and get em' moving!",
+     "c": "Get em' up and get em' moving!",
+     "x": "Ambulation on post operative day 0 (POD#0) is associated with decreased adverse events after elective lumbar surgery.\n\n23,295 lumbar surgery patients from the  Michigan Spine Surgery Improvement Collaborative (MSSIC) were investigated recently.\n\nResearchers investigated  the relationship between ambulation on the day of surgery (POD#0) and 90-d adverse events after lumbar surgery.\n\nPOD#0 ambulation was associated with decreased length of stay (LOS), urinary retention (UR), urinary tract infection (UTI), ileus, 30-d and 90-d readmission, and rehab discharge for all patients.\n\nDecreasing the incidence of these outcomes would be associated with significant cost savings. As ambulation POD#0 is a modifiable factor in any patient’s postoperative care following most spine surgery, it should be encouraged and incorporated into spine-related enhanced recovery af …",
+     "d": "August 5, 2023",
+     "u": "https://www.instagram.com/p/CvkghwXA1ev/"
+    },
+    {
+     "t": "img/ig/t/CvqQM2BgGNu.jpg",
+     "f": "img/ig/CvqQM2BgGNu.jpg",
+     "a": "AI-generated artwork: Knowing where the tumor ends and normal brain begins intraoperatively is a challenge faced…",
+     "c": "Knowing where the tumor ends and normal brain begins intraoperatively is a challenge faced…",
+     "x": "Knowing where the tumor ends and normal brain begins intraoperatively is a challenge faced by all neurosurgeons resecting brain tumors.\n\nA new technique of differentiation, Raman spectroscopy (RS) was used by researchers at Lucille Packard Children's Hospital alongside standard analysis.\n\nThis created the largest labeled Raman spectra dataset of pediatric brain tumors. Researchers are developing an end-to-end machine learning model that can predict final histopathology diagnosis within minutes from Raman spectral data.\n\nTheir principle component analyses suggest that RS can be used to classify various brain tumors similar to “frozen” histopathology and can differentiate normal from malignant brain tissue in the context of low-grade glioma resections.\n\nTheir work suggests that machine learning approaches can be used to harness the material identification properties of RS for classifying …",
+     "d": "August 7, 2023",
+     "u": "https://www.instagram.com/p/CvqQM2BgGNu/"
+    },
+    {
+     "t": "img/ig/t/Cv7i7o7L1HH.jpg",
+     "f": "img/ig/Cv7i7o7L1HH.jpg",
+     "a": "AI-generated artwork: Burnout is prevalent among neurosurgeons and can negatively impact both technical and…",
+     "c": "Burnout is prevalent among neurosurgeons and can negatively impact both technical and…",
+     "x": "Burnout is prevalent among neurosurgeons and can negatively impact both technical and nontechnical skills and subsequent patient care. Mindfulness training has previously been shown to ameliorate the effects of burnout and improve performance in health care workers and high-stress occupations, but no such evaluation has been formally conducted for neurosurgeons UNTIL RECENTLY!\n\nResearchers recently aimed to determine the effectiveness and feasibility of a virtual mindfulness-based intervention (MBI) in neurosurgeons. Participants underwent 8 weeks of 90minute MBI classes and suggested daily practice.\n\nTwenty-one neurosurgeons participated in the study.  Significant improvements  were present in perceived stress  and emotional exhaustion. Mindfulness training was associated with improved mindfulness skills , self-compassion, resilience , and choice response times .\n\nAll neurosurgeons who …",
+     "d": "August 14, 2023",
+     "u": "https://www.instagram.com/p/Cv7i7o7L1HH/"
+    },
+    {
+     "t": "img/ig/t/CwA0NiBAtn1.jpg",
+     "f": "img/ig/CwA0NiBAtn1.jpg",
+     "a": "AI-generated artwork: Ondine's curse is one of the most enchanting mythical tales in the field of Medicine.",
+     "c": "Ondine's curse is one of the most enchanting mythical tales in the field of Medicine.",
+     "x": "The nymph Ondine was an immortal water spirit who became human after falling in love for a man, marrying him, and having a baby.\n\nWhen she caught her husband sleeping with another woman, she cursed him to remain awake in order to control his own breathing. Sleeping would mean certain death after cursed.\n\nAcquired Ondine syndrome was first reported due to bulbar poliomyelitis, being later related to trauma, encephalitis, brainstem infarction and hemorrhage.\n\nFurthermore, respiratory disturbances  were also associated with cavernous malformation, osmotic demyelination syndrome, multiple sclerosis, Leigh syndrome, heterotopia of the inferior olive, mitochondrial and degenerative diseas.\n\nPrimary brainstem tumors, particularly gangliogliomas, have also been cited as a cause of Ondine syndrome …",
+     "d": "August 16, 2023",
+     "u": "https://www.instagram.com/p/CwA0NiBAtn1/"
+    },
+    {
+     "t": "img/ig/t/CwGaBcwA-fW.jpg",
+     "f": "img/ig/CwGaBcwA-fW.jpg",
+     "a": "AI-generated artwork: Recent article combining my two greatest loves in life (after my wife), Pink Floyd and the…",
+     "c": "Recent article combining my two greatest loves in life (after my wife), Pink Floyd and the…",
+     "x": "Recent article combining my two greatest loves in life (after my wife), Pink Floyd and the human brain!\n\nMusic is core to human experience, yet the precise neural dynamics underlying music perception remain unknown.\n\nResearchers analyzed a unique intracranial electroencephalography (iEEG) dataset of 29 patients who listened to a Pink Floyd song and applied a stimulus reconstruction approach previously used in the speech domain.\n\nThey successfully reconstructed a recognizable song from direct neural recordings and quantified the impact of different factors on decoding accuracy.\n\nCombining encoding and decoding analyses, they found a right-hemisphere dominance for music perception with a primary role of the superior temporal gyrus (STG), evidenced a new STG subregion tuned to musical rhythm, and defined an anterior–posterior STG organization exhibiting sustained and onset responses to …",
+     "d": "August 18, 2023",
+     "u": "https://www.instagram.com/p/CwGaBcwA-fW/"
+    },
+    {
+     "t": "img/ig/t/CwnaYoZOpGl.jpg",
+     "f": "img/ig/CwnaYoZOpGl.jpg",
+     "a": "AI-generated artwork: Operating rooms are full of drills screeching, conversations, and other ambient noise.",
+     "c": "Operating rooms are full of drills screeching, conversations, and other ambient noise.",
+     "x": "Distraction is everywhere.\n\nNoise exposure is associated with reduced cognitive function, inability to concentrate, and nervousness.\n\nA pilot study was done experimenting with delta wave meditation music  played in the ears of neurosurgeons while peforming a simulation bypass suturing task.\n\nEach surgeon performed 10 training bypasses (five with noise and five with music) with 16 stitches in each bypass.\n\nThe total time to complete 16 stitches, a number of unachieved movements (N.U.Ms), length of thread consumed, and distribution of the stitches were quantified from the recorded videos and compared in both groups.\n\nResults A N.U.Ms were significantly reduced from 109 ± 38 with operation room (OR) noise to 38 ± 13 (p < 0.05) with meditating music in novice surgeon. Similar results were found in the …",
+     "d": "August 31, 2023",
+     "u": "https://www.instagram.com/p/CwnaYoZOpGl/"
+    },
+    {
+     "t": "img/ig/t/Cw05ek_Otr4.jpg",
+     "f": "img/ig/Cw05ek_Otr4.jpg",
+     "a": "AI-generated artwork: Pediatric neurologic injuries from roller coasters are scarce, and luckily pediatric…",
+     "c": "Pediatric neurologic injuries from roller coasters are scarce, and luckily pediatric…",
+     "x": "Pediatric neurologic injuries from roller coasters are scarce, and luckily pediatric fatalities from neurologic complications are rarer. There was a case reported of a patient who presented to the pediatric emergency department with new-onset seizure and hemiplegia 2 days after a roller-coaster ride.\n\nShe was ultimately diagnosed with a subdural hematoma. The acceleration and G forces of roller coasters are hypothesized to cause enough stress and shearing forces that are thought to directly cause subdural hemorrhage.\n\nAdvances in roller-coaster technology may surpass the passenger'sphysical capacity for acceleration and rotary forces, and we may see an increased number of medical complications after these rides.\n\nAuthors recommend that emergency and pediatric health care providers consider amusement park thrill rides as a possible cause of subdural hematomas in previously healthy patie …",
+     "d": "September 5, 2023",
+     "u": "https://www.instagram.com/p/Cw05ek_Otr4/"
+    },
+    {
+     "t": "img/ig/t/Cw-M9AnulvW.jpg",
+     "f": "img/ig/Cw-M9AnulvW.jpg",
+     "a": "AI-generated artwork: Music is powerful medicine for the brain.",
+     "c": "Music is powerful medicine for the brain.",
+     "x": "The right song can soothe anxiety, unleash forgotten memories, and derail recursive thoughts. It’s always there when you need it.",
+     "d": "September 9, 2023",
+     "u": "https://www.instagram.com/p/Cw-M9AnulvW/"
+    },
+    {
+     "t": "img/ig/t/Cxvd4gCgegc.jpg",
+     "f": "img/ig/Cxvd4gCgegc.jpg",
+     "a": "AI-generated artwork: THE MILLION DOLLAR NERVE.",
+     "c": "THE MILLION DOLLAR NERVE.",
+     "x": "💵🧠\n\nThe recurrent branch of the median nerve is also colloquially called the \"Million Dollar Nerve\", because injury to this nerve during carpal tunnel surgery can lead to a million dollar lawsuit.\n\nInjury to this nerve can lead to loss of function of the thumb. Such injury can happen if the flexor retinaculum is transected too radially.",
+     "d": "September 28, 2023",
+     "u": "https://www.instagram.com/p/Cxvd4gCgegc/"
+    },
+    {
+     "t": "img/ig/t/Cx3OCGcgTXy.jpg",
+     "f": "img/ig/Cx3OCGcgTXy.jpg",
+     "a": "AI-generated artwork: Happy 52nd birthday to the CT-Scanner.",
+     "c": "Happy 52nd birthday to the CT-Scanner.",
+     "x": "Image quality has come a long way over 50 years.\n\nGodfrey Hounsfield, a biomedical engineer contributed enormously towards the diagnosis of neurological and other disorders by virtue of his invention of the computed axial tomography scan for which he was awarded the Nobel Prize in 1979.",
+     "d": "October 1, 2023",
+     "u": "https://www.instagram.com/p/Cx3OCGcgTXy/"
+    },
+    {
+     "t": "img/ig/t/DEdaM7jyAmV.jpg",
+     "f": "img/ig/DEdaM7jyAmV.jpg",
+     "a": "AI-generated artwork: Excited about my latest publication with Cancers!",
+     "c": "Excited about my latest publication with Cancers!",
+     "x": "Generated some images to accompany.\n\nRadiosurgery for Intracranial Meningiomas: A Review of Anatomical Challenges and an Update on the Evidence\n\nRadiation has been used to treat meningiomas since the mid-1970s. Traditionally, radiation was reserved for patients unfit for major surgery or those with surgically inaccessible tumors. With an increased quantity and quality of imaging, and an aging population, there has been a rise in incidentally diagnosed meningiomas with smaller tumors at diagnosis time. Deciding if, how, and when to intervene must be determined on a case-by-case basis. Anatomical location and adjacent vital structures are crucial for decision-making. Prior review articles hav …",
+     "d": "January 5, 2025",
+     "u": "https://www.instagram.com/p/DEdaM7jyAmV/"
+    },
+    {
+     "t": "img/ig/t/DPRHt4oDeKI.jpg",
+     "f": "img/ig/DPRHt4oDeKI.jpg",
+     "a": "AI-generated artwork: Brain Fiesta 🧠🪅",
+     "c": "Brain Fiesta 🧠🪅",
+     "x": "A FIESTA sequence (Fast Imaging Employing Steady-State Acquisition) is a type of MRI pulse sequence that generates high-contrast, high-resolution images with a strong signal from fluid and fat, making it ideal for visualizing structures like cerebrospinal fluid (CSF), blood vessels, and cranial nerves. Its ultrafast nature and excellent signal-to-noise ratio allow for rapid acquisition of thin slices, which is particularly useful for detailed anatomical assessment of the brain, heart, and other parts of the body",
+     "d": "October 1, 2025",
+     "u": "https://www.instagram.com/p/DPRHt4oDeKI/"
+    }
+   ]
+  },
+  {
+   "id": "ai",
+   "title": "AI and education",
+   "blurb": "Pieces about artificial intelligence, all from 2023. Several went with things I wrote.",
+   "items": [
+    {
+     "t": "img/ig/t/CrZubQKMtL-.jpg",
+     "f": "img/ig/CrZubQKMtL-.jpg",
+     "a": "AI-generated artwork: AI-Generated art to accompany a #tweetorial on artificial neural networks.",
+     "c": "AI-Generated art to accompany a #tweetorial on artificial neural networks.",
+     "x": "The concept of the, \"black box\", of artificial intelligence is fascinating.\n\nRead the accompanying tweets for the images at the link below!\n\nDrawing on inspiration from the #AI4Health conference, I created my first #Tweetorial to help share the problem of explainability.",
+     "d": "April 23, 2023",
+     "u": "https://www.instagram.com/p/CrZubQKMtL-/"
+    },
+    {
+     "t": "img/ig/t/CprLFsWN5KM.jpg",
+     "f": "img/ig/CprLFsWN5KM.jpg",
+     "a": "AI-generated artwork: “Marcus AI-Relius”",
+     "c": "“Marcus AI-Relius”",
+     "x": "The following is an AI-generated image of Marcus Aurelius alongside an AI-Language model generated essay written  in his style.\n\nExperimenting with philosophy using chatGPT and art with midjourney.\n\nShort article link in bio!",
+     "d": "March 11, 2023",
+     "u": "https://www.instagram.com/p/CprLFsWN5KM/"
+    },
+    {
+     "t": "img/ig/t/CpujQW4McKA.jpg",
+     "f": "img/ig/CpujQW4McKA.jpg",
+     "a": "AI-generated artwork: I have began generating explanations for difficult concepts using ChatGPT with inspiration…",
+     "c": "I have began generating explanations for difficult concepts using ChatGPT with inspiration…",
+     "x": "I have began generating explanations for difficult concepts using ChatGPT with inspiration from Dr.Goljan. Art created with midjourney! Article in story.\n\nI have always been hesitant to share my non-scientific writing, but I really enjoy creating these short articles. Just finished my third one and have found it beneficial to push my writing comfort zone.\n\nMore to come exploring ideas related to artificial intelligence, education, and neurosurgery.",
+     "d": "March 13, 2023",
+     "u": "https://www.instagram.com/p/CpujQW4McKA/"
+    },
+    {
+     "t": "img/ig/t/Cp0PXWpuVzM.jpg",
+     "f": "img/ig/Cp0PXWpuVzM.jpg",
+     "a": "AI-generated artwork: “Doomscrolling” is an increasingly explored phenomenon caused by algorithm created negative…",
+     "c": "“Doomscrolling” is an increasingly explored phenomenon caused by algorithm created negative…",
+     "x": "“Doomscrolling” is an increasingly explored phenomenon caused by algorithm created negative feedback loops.\n\nI created this to accompany my short article. Link in story!",
+     "d": "March 15, 2023",
+     "u": "https://www.instagram.com/p/Cp0PXWpuVzM/"
+    },
+    {
+     "t": "img/ig/t/CsHgUtGOL1O.jpg",
+     "f": "img/ig/CsHgUtGOL1O.jpg",
+     "a": "AI-generated artwork: Beware of of avocado-shaped clocks!",
+     "c": "Beware of of avocado-shaped clocks!",
+     "x": "Absolutely love that we are discovering unappreciated patterns in routine neurological tests. Researchers with @uf_ic3 used explainable semi-supervised deep learning to analyze clock drawing tests.\n\n“They utilized a A deep generative model called an RF-VAE (relevance factor variational autoencoder) to determine 10 key variations in the clock drawings.”\n\nClock drawing analysis is an innovative tool to help provide early diagnostic and prognostic information for patients. Love this idea!",
+     "d": "May 11, 2023",
+     "u": "https://www.instagram.com/p/CsHgUtGOL1O/"
+    },
+    {
+     "t": "img/ig/t/Cuc_4zPgHx_.jpg",
+     "f": "img/ig/Cuc_4zPgHx_.jpg",
+     "a": "AI-generated artwork: Machine learning model indicates lymph node metastases, proximity to CSF space, and…",
+     "c": "Machine learning model indicates lymph node metastases, proximity to CSF space, and…",
+     "x": "Machine learning model indicates lymph node metastases, proximity to CSF space, and cerebellar location are strongest risk factors for leptomeningeal disease (LMD) spread following metastatic tumor resection.\n\nThe incidence of leptomeningeal disease (the spread of cancer to the meninges surrounding the brain and the spinal cord) has increased as treatments for brain metastases have improved and patients with metastatic disease are living longer.\n\nSample sizes of individual studies investigating LMD after surgery for BMs and its risk factors have been limited, ranging from 200 to 400 patients at risk for LMD, which only allows the use of conventional biostatistics. Here, the authors used machine learning techniques to enhance LMD prediction in a cohort of surgically treated BMs.\n\nThe most important feature for both LMD classification and regression was the BM proximity to the CSF space, …",
+     "d": "July 8, 2023",
+     "u": "https://www.instagram.com/p/Cuc_4zPgHx_/"
+    },
+    {
+     "t": "img/ig/t/CukYfcCuSRd.jpg",
+     "f": "img/ig/CukYfcCuSRd.jpg",
+     "a": "AI-generated artwork: New study comparing robot assisted pedicle screw placement vs manual in  sacroiliac joint…",
+     "c": "New study comparing robot assisted pedicle screw placement vs manual in  sacroiliac joint…",
+     "x": "New study comparing robot assisted pedicle screw placement vs manual in  sacroiliac joint (SIJ) fusion. Unassisted human wins the speed trophy in this study! Although the robot reduced radiation exposure to the surgeon.\n\nRobot-assisted pedicle screw placement in spinal fusion has been well studied. However, few studies have evaluated robot-assisted sacroiliac joint (SIJ) fusion.\n\nA retrospective review of 110 patients with 121 SIJ fusions done at a single academic institution was conducted from 2014 to 2023, and humans win the speed race (for now)! SIJ screw placement accuracy did not significantly differ between robot-assisted and fluoroscopic SIJ fusion. Complications overall were low and similar between the two groups.\n\nThe operative time was longer with robotic assistance, but there was markedly less radiation exposure to the surgeon and staff. …",
+     "d": "July 11, 2023",
+     "u": "https://www.instagram.com/p/CukYfcCuSRd/"
+    },
+    {
+     "t": "img/ig/t/CvK6d2jgpCu.jpg",
+     "f": "img/ig/CvK6d2jgpCu.jpg",
+     "a": "AI-generated artwork: How does the neurosurgical team feel about AI?",
+     "c": "How does the neurosurgical team feel about AI?",
+     "x": "Pretty pretty good!\n\nA recent study evaluated the attitudes of surgeons and the wider surgical team toward the role of AI in neurosurgery.\n\nA cross sectional survey was conducted to determine perspective of surgeons, anesthetists, nurses, and operating room practitioners on AI in neurosurgery.\n\nSix main themes were identified. Responders somewhat agreed or strongly agreed about AI being used for:\n- Imaging interpretation (62%)\n- Operative planning (82%)\n- Coordination of the surgical team (70%)\n- Real-time alert of hazards and complications (85%)\n- Autonomous surgery (66%).\n\nThe role of AI within postoperative management and follow-up was less agreeable (49%).\n\nThis along with these researchers previous work have found that both patients and surgeons are receptive to the use of AI in neurosurgery.\n\nFurthermore, many members of the surgic …",
+     "d": "July 26, 2023",
+     "u": "https://www.instagram.com/p/CvK6d2jgpCu/"
+    },
+    {
+     "t": "img/ig/t/CzrLnj8uCEF.jpg",
+     "f": "img/ig/CzrLnj8uCEF.jpg",
+     "a": "AI-generated artwork: Generative AI software does a half-decent job of making whole brains but if you ask it to…",
+     "c": "Generative AI software does a half-decent job of making whole brains but if you ask it to…",
+     "x": "Generative AI software does a half-decent job of making whole brains but if you ask it to create deeper brain structures it is lost.\n\nThe interesting results of trying to create the basal ganglia with MidJourney",
+     "d": "November 15, 2023",
+     "u": "https://www.instagram.com/p/CzrLnj8uCEF/"
+    }
+   ]
+  },
+  {
+   "id": "mas",
+   "title": "In the style of",
+   "blurb": "The brain in the style of Dalí, Van Gogh, Hiroshi Nagai, Yayoi Kusama and Wes Anderson.",
+   "items": [
+    {
+     "t": "img/ig/t/CoYJCblO4r-.jpg",
+     "f": "img/ig/CoYJCblO4r-.jpg",
+     "a": "AI-generated artwork: Shout out to @theneuronaut for teaching me how to create artificial intelligence generated…",
+     "c": "Shout out to @theneuronaut for teaching me how to create artificial intelligence generated…",
+     "x": "Shout out to @theneuronaut for teaching me how to create artificial intelligence generated art!!!\n\nThis is how Salvador Dali would interpret the Neuro-ICU",
+     "d": "February 7, 2023",
+     "u": "https://www.instagram.com/p/CoYJCblO4r-/"
+    },
+    {
+     "t": "img/ig/t/CvLpvixNLtP.jpg",
+     "f": "img/ig/CvLpvixNLtP.jpg",
+     "a": "AI-generated artwork: Salvador Dalí’s depictions of consciousness generated by midjourney",
+     "c": "Salvador Dalí’s depictions of consciousness generated by midjourney",
+     "x": "",
+     "d": "July 26, 2023",
+     "u": "https://www.instagram.com/p/CvLpvixNLtP/"
+    },
+    {
+     "t": "img/ig/t/CvShKHUAFgs.jpg",
+     "f": "img/ig/CvShKHUAFgs.jpg",
+     "a": "AI-generated artwork: AI generations of deep brain stimulation for Parkinson’s Disease in the style of van Gogh 🧠🎨",
+     "c": "AI generations of deep brain stimulation for Parkinson’s Disease in the style of van Gogh 🧠🎨",
+     "x": "Have some interesting articles I have to share but hit my monthly limit on midjourney (200 generations a month). Thought I’d share some more art generated for fun.\n\n🏷️",
+     "d": "July 29, 2023",
+     "u": "https://www.instagram.com/p/CvShKHUAFgs/"
+    },
+    {
+     "t": "img/ig/t/CwvSitAAhV0.jpg",
+     "f": "img/ig/CwvSitAAhV0.jpg",
+     "a": "AI-generated artwork: Starry Brainy Night.",
+     "c": "Starry Brainy Night.",
+     "x": "An AI-Van Gogh, Papa Pituitary collaboration",
+     "d": "September 3, 2023",
+     "u": "https://www.instagram.com/p/CwvSitAAhV0/"
+    },
+    {
+     "t": "img/ig/t/Cu2XG-3pCLn.jpg",
+     "f": "img/ig/Cu2XG-3pCLn.jpg",
+     "a": "AI-generated artwork: Going to start sprinkling in some art just for fun, without research.",
+     "c": "Going to start sprinkling in some art just for fun, without research.",
+     "x": "Will assure to include some article summaries every other post, but can’t get enough of the Van Gogh styled generations!\n\nPrompt/ Imagine a painting showing the wonders and mysteries of the human brain in the style of Van Gogh",
+     "d": "July 18, 2023",
+     "u": "https://www.instagram.com/p/Cu2XG-3pCLn/"
+    },
+    {
+     "t": "img/ig/t/CxTeFuMgbvR.jpg",
+     "f": "img/ig/CxTeFuMgbvR.jpg",
+     "a": "AI-generated artwork: Depictions of the human brain in the style of artist Hiroshi Nagai.",
+     "c": "Depictions of the human brain in the style of artist Hiroshi Nagai.",
+     "x": "Love how tranquil these turned out.\n\nHiroshi Nagai is a Japanese graphic designer and illustrator, known for his cover designs of city pop albums in the 1980's, which established the recognizable visual aesthetic associated with the musically loosely defined genre.",
+     "d": "September 17, 2023",
+     "u": "https://www.instagram.com/p/CxTeFuMgbvR/"
+    },
+    {
+     "t": "img/ig/t/Cx8MxF4uFCD.jpg",
+     "f": "img/ig/Cx8MxF4uFCD.jpg",
+     "a": "AI-generated artwork: Imagine brain art in the style of Yayoi Kasuma",
+     "c": "Imagine brain art in the style of Yayoi Kasuma",
+     "x": "Yayoi Kusama (草間 彌生) is a Japanese contemporary artist who works primarily in sculpture and installation, and is also active in painting, performance, video art, fashion, poetry, fiction, and other arts.\n\nHer work is based in conceptual art and shows some attributes of feminism, minimalism, surrealism, Art Brut, pop art, and abstract expressionism, and is infused with autobiographical, psychological, and sexual content.",
+     "d": "October 3, 2023",
+     "u": "https://www.instagram.com/p/Cx8MxF4uFCD/"
+    },
+    {
+     "t": "img/ig/t/CygXxe9AqOj.jpg",
+     "f": "img/ig/CygXxe9AqOj.jpg",
+     "a": "AI-generated artwork: Imagine stained glass art in a church that worships the wonders of the human brain and…",
+     "c": "Imagine stained glass art in a church that worships the wonders of the human brain and…",
+     "x": "Imagine stained glass art in a church that worships the wonders of the human brain and consciousness",
+     "d": "October 17, 2023",
+     "u": "https://www.instagram.com/p/CygXxe9AqOj/"
+    },
+    {
+     "t": "img/ig/t/C1mvhYDOQPM.jpg",
+     "f": "img/ig/C1mvhYDOQPM.jpg",
+     "a": "AI-generated artwork: Imagine a Wes Anderson movie about the human brain",
+     "c": "Imagine a Wes Anderson movie about the human brain",
+     "x": "",
+     "d": "January 2, 2024",
+     "u": "https://www.instagram.com/p/C1mvhYDOQPM/"
+    }
+   ]
+  },
+  {
+   "id": "pun",
+   "title": "Brain puns",
+   "blurb": "Brain freeze, brain cake, think tanks and a brain-shaped pool.",
+   "items": [
+    {
+     "t": "img/ig/t/CxYT-Tdg-Df.jpg",
+     "f": "img/ig/CxYT-Tdg-Df.jpg",
+     "a": "AI-generated artwork: Brain freeze",
+     "c": "Brain freeze",
+     "x": "",
+     "d": "September 19, 2023",
+     "u": "https://www.instagram.com/p/CxYT-Tdg-Df/"
+    },
+    {
+     "t": "img/ig/t/Cx0pBFsgSVp.jpg",
+     "f": "img/ig/Cx0pBFsgSVp.jpg",
+     "a": "AI-generated artwork: Brain cake",
+     "c": "Brain cake",
+     "x": "",
+     "d": "September 30, 2023",
+     "u": "https://www.instagram.com/p/Cx0pBFsgSVp/"
+    },
+    {
+     "t": "img/ig/t/CzwWJ7MOwkd.jpg",
+     "f": "img/ig/CzwWJ7MOwkd.jpg",
+     "a": "AI-generated artwork: Telencephalon Tequila; a tequila with metallic and salty undertones of cerebral spinal fluid",
+     "c": "Telencephalon Tequila; a tequila with metallic and salty undertones of cerebral spinal fluid",
+     "x": "",
+     "d": "November 17, 2023",
+     "u": "https://www.instagram.com/p/CzwWJ7MOwkd/"
+    },
+    {
+     "t": "img/ig/t/CzmK5Vbg4PO.jpg",
+     "f": "img/ig/CzmK5Vbg4PO.jpg",
+     "a": "AI-generated artwork: Incredibly comfy thinking chair 🧠💺",
+     "c": "Incredibly comfy thinking chair 🧠💺",
+     "x": "",
+     "d": "November 13, 2023",
+     "u": "https://www.instagram.com/p/CzmK5Vbg4PO/"
+    },
+    {
+     "t": "img/ig/t/Cv5oz9vSefH.jpg",
+     "f": "img/ig/Cv5oz9vSefH.jpg",
+     "a": "AI-generated artwork: Imagine what a neurologist’s electric guitar would look like",
+     "c": "Imagine what a neurologist’s electric guitar would look like",
+     "x": "",
+     "d": "August 13, 2023",
+     "u": "https://www.instagram.com/p/Cv5oz9vSefH/"
+    },
+    {
+     "t": "img/ig/t/Cv0Qobcg0wZ.jpg",
+     "f": "img/ig/Cv0Qobcg0wZ.jpg",
+     "a": "AI-generated artwork: Some doctors driving their think tanks!",
+     "c": "Some doctors driving their think tanks!",
+     "x": "That’s a wrap on DBS Think Tank XI. Fascinating debate and exciting advances as usual.\n\nLoved the final discussions and controversy this year and looking forward to the published summaries!",
+     "d": "August 11, 2023",
+     "u": "https://www.instagram.com/p/Cv0Qobcg0wZ/"
+    },
+    {
+     "t": "img/ig/t/Cvm-9BwgdAr.jpg",
+     "f": "img/ig/Cvm-9BwgdAr.jpg",
+     "a": "AI-generated artwork: If only it wasn’t an infectious disease and safety risk, hospital waterslides could be a hit!",
+     "c": "If only it wasn’t an infectious disease and safety risk, hospital waterslides could be a hit!",
+     "x": "🏥💦",
+     "d": "August 6, 2023",
+     "u": "https://www.instagram.com/p/Cvm-9BwgdAr/"
+    },
+    {
+     "t": "img/ig/t/CxdZP7kRCVr.jpg",
+     "f": "img/ig/CxdZP7kRCVr.jpg",
+     "a": "AI-generated artwork: Custom designed pools inspired by the human brain 🧠🏊‍♂️",
+     "c": "Custom designed pools inspired by the human brain 🧠🏊‍♂️",
+     "x": "",
+     "d": "September 21, 2023",
+     "u": "https://www.instagram.com/p/CxdZP7kRCVr/"
+    },
+    {
+     "t": "img/ig/t/CyuOq2aNYY9.jpg",
+     "f": "img/ig/CyuOq2aNYY9.jpg",
+     "a": "AI-generated artwork: Imagine a retired neurosurgeon who becomes obsessed with woodworking the brain.",
+     "c": "Imagine a retired neurosurgeon who becomes obsessed with woodworking the brain.",
+     "x": "Inspired by Henry Marsh.",
+     "d": "October 22, 2023",
+     "u": "https://www.instagram.com/p/CyuOq2aNYY9/"
+    },
+    {
+     "t": "img/ig/t/Cy3m-dJgUnd.jpg",
+     "f": "img/ig/Cy3m-dJgUnd.jpg",
+     "a": "AI-generated artwork: Imagine an inflatable bounce house shaped like the human brain",
+     "c": "Imagine an inflatable bounce house shaped like the human brain",
+     "x": "",
+     "d": "October 26, 2023",
+     "u": "https://www.instagram.com/p/Cy3m-dJgUnd/"
+    },
+    {
+     "t": "img/ig/t/Cz6lFpvOs1L.jpg",
+     "f": "img/ig/Cz6lFpvOs1L.jpg",
+     "a": "AI-generated artwork: Steampunk brain ⚙️🧠",
+     "c": "Steampunk brain ⚙️🧠",
+     "x": "",
+     "d": "November 21, 2023",
+     "u": "https://www.instagram.com/p/Cz6lFpvOs1L/"
+    },
+    {
+     "t": "img/ig/t/C0zYT78OLn0.jpg",
+     "f": "img/ig/C0zYT78OLn0.jpg",
+     "a": "AI-generated artwork: Imagine human thought recorded on a vinyl record",
+     "c": "Imagine human thought recorded on a vinyl record",
+     "x": "",
+     "d": "December 13, 2023",
+     "u": "https://www.instagram.com/p/C0zYT78OLn0/"
+    },
+    {
+     "t": "img/ig/t/C2z43-7OM87.jpg",
+     "f": "img/ig/C2z43-7OM87.jpg",
+     "a": "AI-generated artwork: Neurosurgical pinball",
+     "c": "Neurosurgical pinball",
+     "x": "",
+     "d": "February 1, 2024",
+     "u": "https://www.instagram.com/p/C2z43-7OM87/"
+    },
+    {
+     "t": "img/ig/t/C2sXyfYOojq.jpg",
+     "f": "img/ig/C2sXyfYOojq.jpg",
+     "a": "AI-generated artwork: Million dollar idea",
+     "c": "Million dollar idea",
+     "x": "",
+     "d": "January 29, 2024",
+     "u": "https://www.instagram.com/p/C2sXyfYOojq/"
+    },
+    {
+     "t": "img/ig/t/CzT-LQtuD8Y.jpg",
+     "f": "img/ig/CzT-LQtuD8Y.jpg",
+     "a": "AI-generated artwork: Fore!brain",
+     "c": "Fore!brain",
+     "x": "",
+     "d": "November 6, 2023",
+     "u": "https://www.instagram.com/p/CzT-LQtuD8Y/"
+    },
+    {
+     "t": "img/ig/t/CwtKKu6A8Kc.jpg",
+     "f": "img/ig/CwtKKu6A8Kc.jpg",
+     "a": "AI-generated artwork: Football season kicking off.",
+     "c": "Football season kicking off.",
+     "x": "Protect those noggins gentleman!!!\n\nGenerated some brain inspired football helmets using",
+     "d": "September 2, 2023",
+     "u": "https://www.instagram.com/p/CwtKKu6A8Kc/"
+    }
+   ]
+  },
+  {
+   "id": "hol",
+   "title": "Holidays",
+   "blurb": "Halloween, Thanksgiving, Hanukkah, Christmas and New Year.",
+   "items": [
+    {
+     "t": "img/ig/t/CzEKv4FOeUg.jpg",
+     "f": "img/ig/CzEKv4FOeUg.jpg",
+     "a": "AI-generated artwork: Halloween Hemispheres 🎃🧠",
+     "c": "Halloween Hemispheres 🎃🧠",
+     "x": "",
+     "d": "October 31, 2023",
+     "u": "https://www.instagram.com/p/CzEKv4FOeUg/"
+    },
+    {
+     "t": "img/ig/t/CyoDL7wAgQ_.jpg",
+     "f": "img/ig/CyoDL7wAgQ_.jpg",
+     "a": "AI-generated artwork: Halloween candy on the brain this fine October",
+     "c": "Halloween candy on the brain this fine October",
+     "x": "",
+     "d": "October 20, 2023",
+     "u": "https://www.instagram.com/p/CyoDL7wAgQ_/"
+    },
+    {
+     "t": "img/ig/t/Cz_V0wGAHvE.jpg",
+     "f": "img/ig/Cz_V0wGAHvE.jpg",
+     "a": "AI-generated artwork: Imagine a Macy’s Thanksgiving Day Brain Parade 🧠🎷🧠",
+     "c": "Imagine a Macy’s Thanksgiving Day Brain Parade 🧠🎷🧠",
+     "x": "Happy Thanksgiving y’all 🦃",
+     "d": "November 23, 2023",
+     "u": "https://www.instagram.com/p/Cz_V0wGAHvE/"
+    },
+    {
+     "t": "img/ig/t/C0kcfUpsamW.jpg",
+     "f": "img/ig/C0kcfUpsamW.jpg",
+     "a": "AI-generated artwork: Happy first night of Hanukkah to all that celebrate!",
+     "c": "Happy first night of Hanukkah to all that celebrate!",
+     "x": "Made some brain menorahs. 🕎🕯️",
+     "d": "December 7, 2023",
+     "u": "https://www.instagram.com/p/C0kcfUpsamW/"
+    },
+    {
+     "t": "img/ig/t/C1Cuq2JgFWI.jpg",
+     "f": "img/ig/C1Cuq2JgFWI.jpg",
+     "a": "AI-generated artwork: Imagine a branching festive neuron used to celebrate Christmas",
+     "c": "Imagine a branching festive neuron used to celebrate Christmas",
+     "x": "",
+     "d": "December 19, 2023",
+     "u": "https://www.instagram.com/p/C1Cuq2JgFWI/"
+    },
+    {
+     "t": "img/ig/t/C1I5cNJtKZJ.jpg",
+     "f": "img/ig/C1I5cNJtKZJ.jpg",
+     "a": "AI-generated artwork: Imagine an OR decorated for Christmas",
+     "c": "Imagine an OR decorated for Christmas",
+     "x": "",
+     "d": "December 21, 2023",
+     "u": "https://www.instagram.com/p/C1I5cNJtKZJ/"
+    },
+    {
+     "t": "img/ig/t/C1R4T4vu1Ub.jpg",
+     "f": "img/ig/C1R4T4vu1Ub.jpg",
+     "a": "AI-generated artwork: Imagine getting the exact brain you wanted Christmas morning",
+     "c": "Imagine getting the exact brain you wanted Christmas morning",
+     "x": "",
+     "d": "December 25, 2023",
+     "u": "https://www.instagram.com/p/C1R4T4vu1Ub/"
+    },
+    {
+     "t": "img/ig/t/C1iUHScAQcp.jpg",
+     "f": "img/ig/C1iUHScAQcp.jpg",
+     "a": "AI-generated artwork: Happy neural new year to all.",
+     "c": "Happy neural new year to all.",
+     "x": "Don’t drink and drive. Enjoy yourself and protect that brain. 🧠⏰🎉",
+     "d": "December 31, 2023",
+     "u": "https://www.instagram.com/p/C1iUHScAQcp/"
+    }
+   ]
+  }
+ ]
+}
