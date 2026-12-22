@@ -660,7 +660,7 @@ function renderPiece(slug){
   if(pp.title){
     const st=E('div',null,{class:'study'});
     st.append(E('b',pp.title));
-    const m=[pp.authors,[pp.journal,pp.year].filter(Boolean).join(', ')].filter(Boolean).join('. ').replace('.. ','. ');
+    const m=[(pp.authors||'').replace(/\.$/,''),[pp.journal,pp.year].filter(Boolean).join(', ')].filter(Boolean).join('. ');
     if(m)st.append(E('div',m));
     if(safe(pp.url))st.append(E('a','Read the paper',{class:'btn',href:pp.url,target:'_blank',rel:'noopener'}));
     if(safe(pp.correctionUrl))st.append(E('a','Published correction',{class:'btn',href:pp.correctionUrl,target:'_blank',rel:'noopener'}));
