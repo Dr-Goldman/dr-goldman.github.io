@@ -614,7 +614,7 @@ document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
 // art feed
 const safe=u=>{try{return new URL(u).protocol==='https:'?u:null}catch(e){return null}};
 const E=(t,txt,at)=>{const e=document.createElement(t);if(txt!=null)e.textContent=txt;if(at)for(const k in at)e.setAttribute(k,at[k]);return e};
-let FEED={pieces:[]};const HIDE=['dystonia-dbsnet-gpi-dbs'];const FEAT='scc-dbs-depression';const trim=f=>(f.pieces=f.pieces.filter(p=>!HIDE.includes(p.slug)),f.pieces.sort((x,y)=>(y.slug===FEAT)-(x.slug===FEAT)),f.pieces.forEach(p=>{if(p.art&&p.art.alt)p.art.alt=p.art.alt.replace(/^Oil-style painting/,'AI-generated oil-style image')}),f);
+let FEED={pieces:[]};const HIDE=[];const FEAT='scc-dbs-depression';const trim=f=>(f.pieces=f.pieces.filter(p=>!HIDE.includes(p.slug)),f.pieces.sort((x,y)=>(y.slug===FEAT)-(x.slug===FEAT)),f.pieces.forEach(p=>{if(p.art&&p.art.alt)p.art.alt=p.art.alt.replace(/^Oil-style painting/,'AI-generated oil-style image')}),f);
 const okFeed=f=>f&&f.version===1&&Array.isArray(f.pieces)&&f.pieces.length>0;
 async function loadFeed(){
   try{const r=await fetch('feed.json');const f=await r.json();if(okFeed(f)){FEED=trim(f);route()}}catch(e){}
@@ -660,7 +660,7 @@ function renderPiece(slug){
   if(pp.title){
     const st=E('div',null,{class:'study'});
     st.append(E('b',pp.title));
-    const m=[pp.authors,[pp.journal,pp.year].filter(Boolean).join(', ')].filter(Boolean).join('. ');
+    const m=[pp.authors,[pp.journal,pp.year].filter(Boolean).join(', ')].filter(Boolean).join('. ').replace('.. ','. ');
     if(m)st.append(E('div',m));
     if(safe(pp.url))st.append(E('a','Read the paper',{class:'btn',href:pp.url,target:'_blank',rel:'noopener'}));
     if(safe(pp.correctionUrl))st.append(E('a','Published correction',{class:'btn',href:pp.correctionUrl,target:'_blank',rel:'noopener'}));
