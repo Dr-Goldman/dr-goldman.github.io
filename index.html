@@ -352,9 +352,11 @@ a.rs-pub:hover .ar{transform:translate(4px,-4px)}
 .hx{height:460vh;position:relative;background:#05060a}
 .hx-stage{position:sticky;top:0;height:100vh;overflow:hidden;color:#fff}
 #hxC{position:absolute;inset:0;width:100%;height:100%;display:block}
-.hx-img{position:absolute;opacity:0;transition:opacity .7s;pointer-events:none;box-shadow:0 40px 90px -30px #000}
-.hx-txt{position:absolute;left:max(24px,7vw);top:50%;width:min(36vw,470px);transform:translateY(-40%);opacity:0;pointer-events:none;transition:opacity .6s,transform .8s cubic-bezier(.2,.7,.2,1)}
-.hx-txt.on{opacity:1;transform:translateY(-50%);pointer-events:auto}
+.hx-img{position:absolute;opacity:0;transition:opacity .7s;pointer-events:none;max-width:none}
+.hx-scrim{position:absolute;inset:0;opacity:0;pointer-events:none;background:linear-gradient(to top,rgba(3,4,7,.9) 12%,rgba(3,4,7,.45) 38%,rgba(3,4,7,0) 62%)}
+.hx-txt h2,.hx-txt .kick,.hx-txt .go{text-shadow:0 2px 22px rgba(0,0,0,.7)}
+.hx-txt{position:absolute;left:max(24px,7vw);bottom:96px;width:min(72vw,1040px);transform:translateY(14px);opacity:0;pointer-events:none;transition:opacity .6s,transform .8s cubic-bezier(.2,.7,.2,1)}
+.hx-txt.on{opacity:1;transform:none;pointer-events:auto}
 .hx-txt .kick{color:#8fbbe0}
 .hx-txt h2{font-family:Raleway,sans-serif;font-weight:200;font-size:clamp(34px,4.8vw,70px);line-height:1.05;color:#fff;margin-bottom:20px}
 .hx-sub{color:#b8c2cc;margin-bottom:26px;max-width:380px}
@@ -370,9 +372,9 @@ a.rs-pub:hover .ar{transform:translate(4px,-4px)}
 .hx-about:hover img{transform:scale(1.03)}
 .hx-about .big{margin-bottom:10px}.hx-about p{margin-bottom:22px}
 .hm{padding-top:110px}
-@media(max-width:820px){.hx-txt{top:auto;bottom:90px;width:auto;right:24px;transform:translateY(12px)}.hx-txt.on{transform:none}.hx-sub{display:none}.hx-txt h2{margin-bottom:14px}.hx-about{grid-template-columns:1fr}.hx-scroll{display:none}}
+@media(max-width:820px){.hx-scrim{background:linear-gradient(to top,rgba(3,4,7,.92) 22%,rgba(3,4,7,0) 62%)}.hx-txt{bottom:90px;width:auto;right:24px}.hx-sub{display:none}.hx-txt h2{margin-bottom:14px}.hx-about{grid-template-columns:1fr}.hx-scroll{display:none}}
 .hx.nogl{height:auto}.hx.nogl .hx-stage{position:static;height:auto;padding:60px max(24px,7vw);display:grid;gap:40px}
-.hx.nogl #hxC,.hx.nogl .hx-prog,.hx.nogl .hx-scroll{display:none}
+.hx.nogl #hxC,.hx.nogl .hx-prog,.hx.nogl .hx-scroll,.hx.nogl .hx-scrim{display:none}
 .hx.nogl .hx-img{position:static;opacity:1;max-width:min(100%,520px);height:auto}
 .hx.nogl .hx-txt{position:static;opacity:1;transform:none;width:auto;pointer-events:auto}
 </style></head>
@@ -389,8 +391,9 @@ a.rs-pub:hover .ar{transform:translate(4px,-4px)}
   <div class="hx" id="hx">
     <div class="hx-stage" id="hxStage">
       <canvas id="hxC" aria-hidden="true"></canvas>
-      <img class="hx-img" id="hxPhoto" src="img/home/photo.jpg" alt="A surgeon wearing a headset under the operating room lights">
+      <img class="hx-img" id="hxPhoto" src="img/science/s20.jpg" alt="A surgeon wearing a headset under the operating room lights">
       <img class="hx-img" id="hxArt" src="img/home/art.jpg?2" alt="Lighthouse Mind, AI-generated art of a brain above a night sea sending a beam of light to the horizon">
+      <div class="hx-scrim" id="hxScrim"></div>
       <div class="hx-txt on"><p class="kick">01 · Research</p><h2>I study the brain.</h2><a class="go" href="#research">See the research</a></div>
       <div class="hx-txt"><p class="kick">02 · Photography</p><h2>I photograph the world around me.</h2><a class="go" href="#photography">See the photographs</a></div>
       <div class="hx-txt"><p class="kick">03 · Art</p><h2>I use artificial intelligence to communicate cutting-edge research with the community.</h2><a class="go" href="#art">See the art</a></div>
@@ -562,7 +565,7 @@ a.rs-pub:hover .ar{transform:translate(4px,-4px)}
 </dialog>
 
 <script src="brain-points.js"></script>
-<script src="home.js"></script>
+<script src="home.js?4"></script>
 <script>
 const BASE='img/photo/';
 const g=n=>`goldman-photography-graduation-${n}_orig.jpg`;

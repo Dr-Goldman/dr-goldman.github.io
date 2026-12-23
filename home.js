@@ -3,6 +3,7 @@
 const wrap=document.getElementById('hx'),stage=document.getElementById('hxStage'),cv=document.getElementById('hxC');
 if(!wrap)return;
 const imgs=[document.getElementById('hxPhoto'),document.getElementById('hxArt')];
+const scrim=document.getElementById('hxScrim'),FOCUS=[.5,.3];
 const txt=[...document.querySelectorAll('.hx-txt')],ticks=[...document.querySelectorAll('.hx-prog b')];
 const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const gl=!reduce&&cv.getContext('webgl',{antialias:false,alpha:false,premultipliedAlpha:false});
@@ -14,7 +15,7 @@ let seed=11;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
 
 const VS=`
 attribute vec3 aB;attribute float aS;attribute vec2 aP1;attribute vec3 aC1;attribute vec2 aP2;attribute vec3 aC2;attribute vec3 aR;
-uniform float uT,uRot,uTime,uDpr,uBS,uTilt;uniform vec2 uRes,uCtr,uH1,uH2,uCell;
+uniform float uT,uRot,uTime,uDpr,uBS,uTilt;uniform vec2 uRes,uCtr,uC1,uC2,uH1,uH2,uCell;
 varying vec4 vC;varying float vRound;
 float ez(float t){return t*t*(3.-2.*t);}
 void main(){
@@ -25,7 +26,7 @@ void main(){
   vec2 pb=uCtr+b.xy*uBS*per;
   float depth=.45+.55*smoothstep(-1.,1.,b.z);
   vec3 cb=vec3(.55,.74,.95)*(aS*.9+.1)*depth*1.15;
-  vec2 p1=uCtr+aP1*uH1,p2=uCtr+aP2*uH2;
+  vec2 p1=uC1+aP1*uH1,p2=uC2+aP2*uH2;
   float t1=ez(clamp(uT,0.,1.)),t2=ez(clamp(uT-1.,0.,1.));
   vec2 p=mix(mix(pb,p1,t1),p2,t2);
   float mid=sin(3.14159*clamp(uT,0.,1.))+sin(3.14159*clamp(uT-1.,0.,1.));
@@ -47,7 +48,7 @@ function sh(t,src){const s=gl.createShader(t);gl.shaderSource(s,src);gl.compileS
 const pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,VS));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,FS));gl.linkProgram(pr);
 if(!gl.getProgramParameter(pr,gl.LINK_STATUS)){wrap.classList.add('nogl');window.homeFx={start(){},stop(){}};return}
 gl.useProgram(pr);
-const U={};['uT','uRot','uTime','uDpr','uBS','uTilt','uRes','uCtr','uH1','uH2','uCell'].forEach(n=>U[n]=gl.getUniformLocation(pr,n));
+const U={};['uT','uRot','uTime','uDpr','uBS','uTilt','uRes','uCtr','uC1','uC2','uH1','uH2','uCell'].forEach(n=>U[n]=gl.getUniformLocation(pr,n));
 function attr(name,size,data){const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,data,gl.STATIC_DRAW);
   const l=gl.getAttribLocation(pr,name);if(l<0)return;gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,size,gl.FLOAT,false,0,0)}
 
@@ -73,14 +74,17 @@ function sample(img,which){
 let ready=0;
 imgs.forEach((im,i)=>{if(im.complete&&im.naturalWidth)sample(im,i);else im.addEventListener('load',()=>sample(im,i),{once:true})});
 
-let W=0,H=0,dpr=1,box=[null,null],ctr=[0,0];
+let W=0,H=0,dpr=1,box=[null,null],ic=[[0,0],[0,0]],ctr=[0,0];
 function layout(){
   const r=stage.getBoundingClientRect();if(!r.width)return;
   dpr=Math.min(devicePixelRatio||1,2);W=r.width;H=r.height;cv.width=W*dpr;cv.height=H*dpr;gl.viewport(0,0,cv.width,cv.height);
-  const narrow=W<820,mw=narrow?W*.84:W*.46,mh=narrow?H*.5:H*.74;
+  const narrow=W<820;
   ctr=[narrow?W/2:W*.68,narrow?H*.36:H*.5];
-  for(let i=0;i<2;i++){let w=mw,h=w/asp[i];if(h>mh){h=mh;w=h*asp[i]}box[i]=[w,h];
-    Object.assign(imgs[i].style,{width:w+'px',height:h+'px',left:(ctr[0]-w/2)+'px',top:(ctr[1]-h/2)+'px'})}
+  // each image covers the whole stage; FOCUS is the part of its height kept in view
+  for(let i=0;i<2;i++){const w=Math.max(W,H*asp[i]),h=w/asp[i];box[i]=[w,h];
+    const cy=Math.min(h/2,Math.max(H-h/2,H/2+(.5-FOCUS[i])*h));ic[i]=[W/2,cy];
+    Object.assign(imgs[i].style,{width:w+'px',height:h+'px',left:(W/2-w/2)+'px',top:(cy-h/2)+'px'})}
+  gl.uniform2f(U.uC1,ic[0][0]*dpr,ic[0][1]*dpr);gl.uniform2f(U.uC2,ic[1][0]*dpr,ic[1][1]*dpr);
   gl.uniform2f(U.uRes,W*dpr,H*dpr);gl.uniform2f(U.uCtr,ctr[0]*dpr,ctr[1]*dpr);gl.uniform1f(U.uDpr,dpr);
   gl.uniform2f(U.uH1,box[0][0]/2*dpr,box[0][1]/2*dpr);gl.uniform2f(U.uH2,box[1][0]/2*dpr,box[1][1]/2*dpr);
   gl.uniform2f(U.uCell,box[0][0]/grid[0][0]*dpr*1.08,box[1][0]/grid[1][0]*dpr*1.08);
@@ -100,8 +104,9 @@ function frame(now){
   gl.uniform1f(U.uT,sm);gl.uniform1f(U.uTime,time);gl.uniform1f(U.uRot,time*.28+mx*1.2+p*5.);gl.uniform1f(U.uTilt,-.12+my*.5);
   gl.clearColor(.02,.024,.03,1);gl.clear(gl.COLOR_BUFFER_BIT);gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);
   gl.drawArrays(gl.POINTS,0,N);
-  imgs[0].style.opacity=Math.min(seg(p,.38,.43),1-seg(p,.55,.58))*(Math.abs(sm-1)<.03?1:0);
-  imgs[1].style.opacity=seg(p,.79,.85)*(Math.abs(sm-2)<.03?1:0);
+  const o0=Math.min(seg(p,.38,.43),1-seg(p,.55,.58))*(Math.abs(sm-1)<.03?1:0),o1=seg(p,.79,.85)*(Math.abs(sm-2)<.03?1:0);
+  imgs[0].style.opacity=o0;imgs[1].style.opacity=o1;
+  if(scrim)scrim.style.opacity=Math.max(seg(p,.2,.36)*(1-seg(p,.56,.6)),seg(p,.62,.76));
   const st=p<.27?0:p<.67?1:2;
   txt.forEach((e,i)=>e.classList.toggle('on',i===st));ticks.forEach((e,i)=>e.classList.toggle('on',i===st));
   stage.classList.toggle('moved',p>.03);
