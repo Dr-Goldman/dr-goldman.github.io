@@ -638,9 +638,12 @@ let FEED={pieces:[]};const HIDE=[];const FEAT='fgfr2-craniosynostosis-icp';const
 const okFeed=f=>f&&f.version===1&&Array.isArray(f.pieces)&&f.pieces.length>0;
 async function loadFeed(){
   try{const r=await fetch('feed.json');const f=await r.json();if(okFeed(f)){FEED=trim(f);route()}}catch(e){}
-  try{const c=new AbortController();const t=setTimeout(()=>c.abort(),5000);
-    const r=await fetch('https://raw.githubusercontent.com/Dr-Goldman/papa-pituitary-media/main/site/feed.json',{signal:c.signal});clearTimeout(t);
-    if(r.ok){const f=await r.json();if(okFeed(f)){FEED=trim(f);route()}}}catch(e){}
+  // live feed, then a mirror for networks that block the first address; the mirror can lag, so never go back to an older list
+  for(const u of ['https://raw.githubusercontent.com/Dr-Goldman/papa-pituitary-media/main/site/feed.json','https://cdn.jsdelivr.net/gh/Dr-Goldman/papa-pituitary-media@main/site/feed.json']){
+    const c=new AbortController(),t=setTimeout(()=>c.abort(),5000);
+    try{const r=await fetch(u,{signal:c.signal});
+      if(r.ok){const f=await r.json();if(okFeed(f)){if((f.updatedAt||'')>=(FEED.updatedAt||'')){FEED=trim(f);route()}return}}}catch(e){}finally{clearTimeout(t)}
+  }
 }
 let topic='';
 function renderGrid(){
