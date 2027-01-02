@@ -498,11 +498,9 @@ a.rs-pub:hover .ar{transform:translate(4px,-4px)}
   <div class="ahero" id="artHero"></div>
   <div class="wrap" id="artTop">
     <h2>Art</h2>
-    <p class="lead narrow">I use artificial intelligence to make art about the brain. I do not paint these images.</p>
-    <p class="narrow muted">Making art has always been an outlet for me. It is a meditative way to relax and to use my imagination.</p>
+    <p class="lead narrow">Each piece starts from a newly published paper. Open one to see what the image represents and to read the study.</p>
     <p class="narrow"><a id="igLink" href="https://www.instagram.com/matthew__goldman_md/" target="_blank" rel="noopener">@matthew__goldman_md on Instagram →</a></p>
     <h3 class="sec">Research art</h3>
-    <p class="narrow muted">Each piece is made with AI from a newly published study and opens to the paper behind it.</p>
     <div class="filters" id="artFilters"></div>
     <div class="artgrid" id="artGrid"></div>
     <h3 class="sec" id="galleries">Galleries</h3>
@@ -659,7 +657,7 @@ function renderGrid(){
     tx.append(E('p','Made with artificial intelligence',{class:'kick'}),E('h2',fp.art.title||''));
     const fm=[fp.paper&&fp.paper.journal,fp.paper&&fp.paper.year].filter(Boolean).join(', ');
     if(fm)tx.append(E('p',fm,{class:'ahero-meta'}));
-    tx.append(E('p','All of the artwork on this page is generated with artificial intelligence. I do not paint it.',{class:'ahero-ai'}),E('a','See the piece',{class:'go',href:'#art/'+fp.slug}));
+    tx.append(E('p','Using generative artificial intelligence, I create artistic representations of emerging research to share with the scientific community.',{class:'ahero-ai'}),E('a','See the piece',{class:'go',href:'#art/'+fp.slug}));
     const dn=E('a','↓',{class:'ahero-dn',href:'#art','aria-label':'Scroll to the art'});
     dn.onclick=e=>{e.preventDefault();$('artTop').scrollIntoView({behavior:'smooth'})};
     h.append(bg,E('a',null,{class:'ahero-im',href:'#art/'+fp.slug}),tx,dn);h.querySelector('.ahero-im').append(im);
